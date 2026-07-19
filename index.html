@@ -6,7 +6,7 @@
     <title>야옴 프로필 💙✨</title>
     
     <!-- 브라우저 탭 아이콘 (파비콘) - 야옴님 공식 SOOP 프로필 이미지 연동 -->
-    <link rel="icon" href="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" type="image/jpeg">
+    <link class="rounded-full" rel="icon" href="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" type="image/jpeg">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,6 +17,7 @@
     
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -26,10 +27,10 @@
                     },
                     colors: {
                         brand: {
-                            light: '#f1f5f9',  // 차분한 그레이시 화이트
-                            sky: '#64748b',    // 슬레이트 블루
-                            DEFAULT: '#475569', // 진한 슬레이트 블루
-                            dark: '#1e293b',   // 미드나잇 슬레이트
+                            light: '#0d1527',  // 깊은 네이비 블랙 카드 배경
+                            sky: '#00f0ff',    // 밝은 일렉트릭 네온 블루 (Cyan)
+                            DEFAULT: '#0055ff', // 로열 네온 블루
+                            dark: '#05070c',   // 매트 블랙 백그라운드
                             accent: '#facc15', // 포인트 노란 별빛 컬러
                         }
                     }
@@ -41,15 +42,15 @@
     <style>
         html { scroll-behavior: smooth; }
         
-        /* 채도 낮은 블루/슬레이트 스크롤바 */
+        /* 네온 블루 스크롤바 */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
+        ::-webkit-scrollbar-track { background: #05070c; }
+        ::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 9999px; box-shadow: 0 0 4px #00f0ff; }
         
         /* 부드러운 별빛 반짝임 애니메이션 */
         @keyframes starGlow {
             0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
-            50% { transform: scale(1.3); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+            50% { transform: scale(1.25); filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)); }
         }
         .star-glow {
             animation: starGlow 2.5s infinite ease-in-out;
@@ -65,6 +66,22 @@
             animation: yaomFloat 4s infinite ease-in-out;
         }
 
+        /* 네온 테두리 호흡 펄스 효과 (image_c07f82.jpg 스타일 블루 버전) */
+        @keyframes neonPulse {
+            0%, 100% { 
+                border-color: rgba(0, 240, 255, 0.7);
+                box-shadow: 0 0 10px rgba(0, 240, 255, 0.25), inset 0 0 4px rgba(0, 240, 255, 0.1); 
+            }
+            50% { 
+                border-color: rgba(0, 240, 255, 1);
+                box-shadow: 0 0 20px rgba(0, 240, 255, 0.55), inset 0 0 8px rgba(0, 240, 255, 0.2); 
+            }
+        }
+        .neon-border {
+            border: 2px solid rgba(0, 240, 255, 0.8);
+            animation: neonPulse 3.5s infinite ease-in-out;
+        }
+
         /* 우주 광원 파티클 애니메이션 */
         .sky-particle {
             position: absolute;
@@ -73,55 +90,56 @@
         }
         @keyframes rise {
             0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-            50% { opacity: 0.65; }
-            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+            50% { opacity: 0.95; }
+            100% { transform: translateY(-10vh) scale(1.25); opacity: 0; }
         }
     </style>
 </head>
-<body class="bg-gradient-to-b from-[#2e3d52] via-[#3d4f66] to-[#4e637d] text-gray-800 font-sans text-base antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<body class="bg-gradient-to-b from-[#05070c] via-[#0b1329] to-[#05070c] text-slate-100 font-sans text-base antialiased min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
     <!-- Background stars & light particles container -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-25" id="sky-bg"></div>
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-45" id="sky-bg"></div>
 
     <!-- Header Navigation -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 border-b border-brand-light">
+    <header class="bg-[#05070c]/90 backdrop-blur-md shadow-lg sticky top-0 z-50 transition-all duration-300 border-b border-brand-sky/20">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo & Brand Name -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="#" class="flex items-center gap-2 group">
-                        <span class="star-glow text-lg text-brand-accent">⭐</span>
-                        <span class="text-brand-dark font-logo text-xl tracking-widest font-black uppercase pt-0.5 group-hover:text-brand-sky transition-colors">YAOM</span>
-                        <span class="text-xs bg-brand text-white px-2.5 py-0.5 rounded-full font-bold tracking-tight">꽁냥이 🐾</span>
+                        <span class="star-glow text-xl">✨</span>
+                        <span class="text-white font-logo text-xl tracking-widest font-black uppercase pt-0.5 group-hover:text-brand-sky transition-colors">YAOM</span>
+                        <span class="text-xs bg-[#0b132b] text-brand-sky border border-brand-sky/40 px-2.5 py-0.5 rounded-full font-bold tracking-tight">꽁냥이 🐾</span>
                     </a>
                 </div>
                 <!-- Desktop Menu Links -->
                 <nav class="hidden md:flex space-x-6 items-center font-bold text-xs tracking-wider uppercase">
-                    <a href="#profile" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">프로필</a>
-                    <a href="#notice" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">소식 및 공지</a>
-                    <a href="#schedule" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">방송 일정</a>
+                    <a href="#profile" class="text-slate-200 hover:text-brand-sky px-3 py-2 rounded-xl transition-all hover:bg-brand-sky/10">프로필</a>
+                    <a href="#notice" class="text-slate-200 hover:text-brand-sky px-3 py-2 rounded-xl transition-all hover:bg-brand-sky/10">소식 및 공지</a>
+                    <a href="#schedule" class="text-slate-200 hover:text-brand-sky px-3 py-2 rounded-xl transition-all hover:bg-brand-sky/10">방송 일정</a>
+                    
                     <!-- Admin authentication icon -->
-                    <button onclick="openAdminLoginModal()" class="text-gray-400 hover:text-brand-accent p-2 transition-colors" title="관리자 모드">
+                    <button onclick="openAdminLoginModal()" class="text-slate-450 hover:text-brand-sky p-2 transition-colors" title="관리자 모드">
                         <i class="fa-solid fa-lock text-sm"></i>
                     </button>
                 </nav>
                 <!-- Mobile Navigation Button -->
                 <div class="md:hidden flex items-center gap-2">
-                    <button onclick="openAdminLoginModal()" class="text-gray-400 hover:text-brand-accent p-2 transition-colors">
+                    <button onclick="openAdminLoginModal()" class="text-slate-450 hover:text-brand-sky p-2 transition-colors">
                         <i class="fa-solid fa-lock text-sm"></i>
                     </button>
-                    <button id="mobile-menu-btn" class="text-brand-dark focus:outline-none p-2 rounded-xl hover:bg-brand-light">
+                    <button id="mobile-menu-btn" class="text-slate-200 focus:outline-none p-2 rounded-xl hover:bg-brand-sky/10">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
         </div>
         <!-- Mobile Expandable Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brand-light">
+        <div id="mobile-menu" class="hidden md:hidden bg-[#05070c] border-t border-brand-sky/20">
             <div class="px-4 pt-2 pb-4 space-y-1.5 font-bold text-sm">
-                <a href="#profile" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">프로필</a>
-                <a href="#notice" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">소식 및 공지</a>
-                <a href="#schedule" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">방송 일정</a>
+                <a href="#profile" class="block text-slate-200 hover:bg-brand-sky/10 px-4 py-3 rounded-xl">프로필</a>
+                <a href="#notice" class="block text-slate-200 hover:bg-brand-sky/10 px-4 py-3 rounded-xl">소식 및 공지</a>
+                <a href="#schedule" class="block text-slate-200 hover:bg-brand-sky/10 px-4 py-3 rounded-xl">방송 일정</a>
             </div>
         </div>
     </header>
@@ -131,25 +149,25 @@
         <!-- 1. Profile Section -->
         <section id="profile" class="scroll-mt-20 flex flex-col gap-6">
             
-            <!-- Hero Header Card (Clean & Simple Muted Premium Design) -->
-            <div class="bg-white rounded-3xl shadow-lg border border-white/50 overflow-hidden transition-all duration-300">
-                <!-- Cover Banner with Muted Dark Sky Gradation -->
-                <div class="h-32 sm:h-44 w-full relative overflow-hidden bg-gradient-to-r from-[#212f3d] to-[#455a64]">
-                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-85 hidden" alt="배너 이미지" onerror="this.classList.add('hidden')">
-                    <!-- Subtle stars inside banner -->
-                    <div class="absolute inset-0 bg-white/5 backdrop-blur-[1px]"></div>
-                    <div class="absolute top-4 right-4 text-white/30 text-xs font-logo tracking-widest select-none">VIRTUAL SINGER</div>
+            <!-- Hero Header Card with Neon Blue Border Glow -->
+            <div class="bg-brand-light rounded-3xl overflow-hidden transition-all duration-300 neon-border">
+                <!-- Cover Banner with Deep Dark Neon Blue Gradation -->
+                <div class="h-32 sm:h-44 w-full relative overflow-hidden bg-gradient-to-r from-[#03060f] to-[#111e3b]">
+                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-80 hidden" alt="배너 이미지" onerror="this.classList.add('hidden')">
+                    <!-- Dark glassmorphism filter on cover -->
+                    <div class="absolute inset-0 bg-black/40 backdrop-blur-[1px]"></div>
+                    <div class="absolute top-4 right-4 text-brand-sky/40 text-xs font-logo tracking-widest select-none">VIRTUAL SINGER</div>
                 </div>
                 
                 <div class="px-6 sm:px-8 pb-6 flex flex-col sm:flex-row relative">
                     <!-- Avatar Area -->
                     <div class="-mt-16 sm:-mt-20 mb-4 sm:mb-0 sm:mr-6 flex-shrink-0 flex justify-center sm:block relative z-10">
                         <div class="relative">
-                            <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-white shadow-md object-cover bg-brand-light yaom-float" 
+                            <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-[#00f0ff] shadow-lg object-cover bg-brand-dark yaom-float" 
                                  src="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" 
-                                 onerror="this.src='https://placehold.co/400x400/475569/ffffff?text=Yaom'" 
+                                 onerror="this.src='https://placehold.co/400x400/0b132b/00f0ff?text=Yaom'" 
                                  alt="야옴 프로필 이미지">
-                            <span class="absolute bottom-1 right-1 bg-brand-sky text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow border border-white">SINGER</span>
+                            <span class="absolute bottom-1 right-1 bg-brand-sky text-brand-dark text-[10px] font-bold px-2 py-0.5 rounded-full shadow border border-brand-dark">SINGER</span>
                         </div>
                     </div>
                     
@@ -157,48 +175,48 @@
                     <div class="pt-2 sm:pt-4 flex-grow text-center sm:text-left flex flex-col sm:justify-between">
                         <div>
                             <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-2">
-                                <span class="bg-brand-light text-brand font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight"><i class="fa-solid fa-microphone"></i> 버추얼 싱어</span>
-                                <span class="bg-slate-100 text-brand-sky font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight"><i class="fa-solid fa-heart"></i> 소통 & 종합 게임</span>
+                                <span class="bg-[#05070c] text-brand-sky font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight border border-brand-sky/40"><i class="fa-solid fa-microphone"></i> 버추얼 싱어</span>
+                                <span class="bg-[#05070c] text-brand-sky font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight border border-brand-sky/40"><i class="fa-solid fa-heart"></i> 소통 & 종합 게임</span>
                             </div>
-                            <h1 class="text-3xl font-bold text-brand-dark mb-2.5 flex items-baseline justify-center sm:justify-start gap-2">
+                            <h1 class="text-3xl font-bold text-white mb-2.5 flex items-baseline justify-center sm:justify-start gap-2">
                                 야옴
                                 <span class="text-xs text-brand-sky font-logo font-medium tracking-wider">YAOM</span>
                             </h1>
                             
-                            <!-- Key Metadata Tags -->
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5 text-[11px] font-semibold text-gray-600">
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">🎂 생일: 7월 28일</span>
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">📅 데뷔: 2024.02.10</span>
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">⚡ MBTI: ENFP</span>
-                                <span class="px-3 py-1 bg-brand-sky text-white rounded-lg">🐾 팬닉: 꽁냥이</span>
+                            <!-- Key Metadata Tags with Clean Neon Blue Borders -->
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5 text-[11px] font-semibold text-slate-300">
+                                <span class="px-3 py-1 bg-[#05070c] rounded-xl border border-brand-sky/35">🎂 생일: 7월 28일</span>
+                                <span class="px-3 py-1 bg-[#05070c] rounded-xl border border-brand-sky/35">📅 데뷔: 2024.02.10</span>
+                                <span class="px-3 py-1 bg-[#05070c] rounded-xl border border-brand-sky/35">⚡ MBTI: ENFP</span>
+                                <span class="px-3 py-1 bg-brand-sky text-brand-dark rounded-xl font-bold border border-brand-sky">🐾 팬닉: 꽁냥이</span>
                             </div>
                         </div>
 
                         <!-- Social Integration Links (Small Rounded Square Design) -->
-                        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-2 border-t border-slate-100">
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-2 border-t border-brand-sky/10">
                             <!-- SOOP Link -->
                             <a id="link-soop" href="https://www.sooplive.com/station/yaom0728" target="_blank" 
-                               class="w-10 h-10 rounded-xl bg-[#1aa7ec]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#1aa7ec] transition-all shadow-sm" title="숲 방송국">
+                               class="w-10 h-10 rounded-xl bg-[#1aa7ec] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(26,167,236,0.6)] transition-all shadow-sm" title="숲 방송국">
                                 <i class="fa-solid fa-tv text-sm"></i>
                             </a>
                             <!-- YouTube Link -->
                             <a id="link-youtube" href="https://www.youtube.com/@yaom_0728" target="_blank" 
-                               class="w-10 h-10 rounded-xl bg-[#ff0000]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff0000] transition-all shadow-sm" title="유튜브">
+                               class="w-10 h-10 rounded-xl bg-[#ff0000] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(255,0,0,0.6)] transition-all shadow-sm" title="유튜브">
                                 <i class="fa-brands fa-youtube text-base"></i>
                             </a>
                             <!-- Meloming Link (음표 아이콘) -->
                             <a id="link-meloming" href="https://meloming.com/channel/yaom" target="_blank" 
-                               class="w-10 h-10 rounded-xl bg-[#6366f1]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#6366f1] transition-all shadow-sm" title="멜로밍">
+                               class="w-10 h-10 rounded-xl bg-[#6366f1] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(99,102,241,0.6)] transition-all shadow-sm" title="멜로밍">
                                 <i class="fa-solid fa-music text-sm"></i>
                             </a>
                             <!-- Fancim Link -->
                             <a id="link-fancim" href="https://fancim.me/celeb/profile.aspx?cu_id=yaom" target="_blank" 
-                               class="w-10 h-10 rounded-xl bg-[#ff4a79]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff4a79] transition-all shadow-sm" title="팬심">
+                               class="w-10 h-10 rounded-xl bg-[#ff4a79] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(255,74,121,0.6)] transition-all shadow-sm" title="팬심">
                                 <i class="fa-solid fa-gift text-sm"></i>
                             </a>
                             <!-- Naver Cafe Link -->
                             <a id="link-cafe" href="https://cafe.naver.com/vbbd" target="_blank" 
-                               class="w-10 h-10 rounded-xl bg-[#03cf5d]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#03cf5d] transition-all shadow-sm" title="공식 팬카페 ☕">
+                               class="w-10 h-10 rounded-xl bg-[#03cf5d] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(3,207,93,0.6)] transition-all shadow-sm" title="공식 팬카페 ☕">
                                 <i class="fa-solid fa-mug-hot text-xs"></i>
                             </a>
                         </div>
@@ -206,35 +224,34 @@
                 </div>
             </div>
 
-            <!-- Two Columns for Intro and Ddays -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 <!-- Introduction Card -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-white/50 flex flex-col justify-between">
+                <div class="bg-brand-light rounded-3xl p-6 flex flex-col justify-between neon-border">
                     <div>
-                        <div class="flex items-center justify-between mb-3 border-b border-slate-50 pb-2">
-                            <h3 class="flex items-center gap-2 text-sm font-bold text-brand-dark">
+                        <div class="flex items-center justify-between mb-3 border-b border-brand-sky/20 pb-2">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-white">
                                 <span class="text-brand-sky">💙</span> 자기소개
                             </h3>
                             <!-- Admin editing trigger for profile -->
-                            <button id="admin-profile-edit-btn" onclick="openProfileEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="자기소개 관리">
+                            <button id="admin-profile-edit-btn" onclick="openProfileEditModal()" class="hidden text-brand-sky hover:text-white transition-colors p-1" title="자기소개 관리">
                                 <i class="fa-solid fa-pen-to-square text-xs"></i>
                             </button>
                         </div>
-                        <p id="profile-intro-text" class="text-xs sm:text-sm leading-relaxed mb-4 text-gray-650 whitespace-pre-wrap font-medium">
+                        <p id="profile-intro-text" class="text-xs sm:text-sm leading-relaxed mb-4 text-slate-300 whitespace-pre-wrap font-medium">
                             반가워요! 차분하고 맑은 오디오로 노래하는 버추얼 싱어 야옴입니다! 🐾<br>감성 가득한 무대와 활기차고 따뜻한 소통으로 꽁냥이 여러분을 찾아갑니다 ✨<br>매주 업로드되는 주간 스케줄을 확인해 주시고 꼭 함께해 주세요! 💙
                         </p>
                     </div>
-                    <div id="profile-tags-container" class="flex flex-wrap gap-1 pt-3 border-t border-slate-50">
+                    <div id="profile-tags-container" class="flex flex-wrap gap-1 pt-3 border-t border-brand-sky/15">
                         <!-- JS generated tags -->
                     </div>
                 </div>
 
                 <!-- D-Day Card -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-white/50 flex flex-col justify-between">
+                <div class="bg-brand-light rounded-3xl p-6 flex flex-col justify-between neon-border">
                     <div>
-                        <h3 class="flex items-center gap-2 text-sm font-bold text-brand-dark mb-4 border-b border-slate-50 pb-2">
-                            <span class="text-brand-accent star-glow">⭐</span> 소중한 시간 기록기
+                        <h3 class="flex items-center gap-2 text-sm font-bold text-white mb-4 border-b border-brand-sky/20 pb-2">
+                            <span class="text-brand-sky star-glow">✨</span> 소중한 시간 기록기
                         </h3>
                         <div id="dday-container" class="space-y-3">
                             <!-- Dynamic Javascript Insertion -->
@@ -250,17 +267,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Notice Section -->
             <section id="notice" class="scroll-mt-20">
-                <div class="bg-white rounded-2xl p-6 h-full shadow-sm border border-white/50 flex flex-col relative">
-                    <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
+                <div class="bg-brand-light rounded-3xl p-6 h-full flex flex-col relative neon-border">
+                    <div class="flex items-center justify-between mb-4 border-b border-brand-sky/20 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="text-brand-sky">📢</span>
-                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">공지사항 및 소식</h2>
+                            <h2 class="text-xs font-bold text-white uppercase tracking-wider">공지사항 및 소식</h2>
                         </div>
-                        <button id="admin-notice-edit-btn" onclick="openNoticeEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="공지 수정">
+                        <button id="admin-notice-edit-btn" onclick="openNoticeEditModal()" class="hidden text-brand-sky hover:text-white transition-colors p-1" title="공지 수정">
                             <i class="fa-solid fa-pen-to-square text-xs"></i>
                         </button>
                     </div>
-                    <ul id="notice-list" class="space-y-3 flex-grow text-xs text-gray-600">
+                    <ul id="notice-list" class="space-y-3 flex-grow text-xs text-slate-300">
                         <!-- JS Dynamic Notice -->
                     </ul>
                 </div>
@@ -268,13 +285,13 @@
 
             <!-- Weekly Schedule Section -->
             <section id="schedule" class="scroll-mt-20">
-                <div class="bg-white rounded-2xl p-6 h-full shadow-sm border border-white/50 flex flex-col relative">
-                    <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
+                <div class="bg-brand-light rounded-3xl p-6 h-full flex flex-col relative neon-border">
+                    <div class="flex items-center justify-between mb-4 border-b border-brand-sky/20 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="text-brand-sky">📅</span>
-                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">방송 일정</h2>
+                            <h2 class="text-xs font-bold text-white uppercase tracking-wider">방송 일정</h2>
                         </div>
-                        <button id="admin-schedule-edit-btn" onclick="openScheduleEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="일정 수정">
+                        <button id="admin-schedule-edit-btn" onclick="openScheduleEditModal()" class="hidden text-brand-sky hover:text-white transition-colors p-1" title="일정 수정">
                             <i class="fa-solid fa-pen-to-square text-xs"></i>
                         </button>
                     </div>
@@ -287,76 +304,76 @@
         </div>
 
         <!-- Admin Access Modals -->
-        <div id="admin-login-modal" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-sm p-6 transform scale-95 transition-transform duration-300 border border-slate-100">
-                <h3 class="text-xs font-bold text-brand-dark mb-1"><i class="fa-solid fa-key text-brand-sky mr-1"></i> 관리인증 패스코드</h3>
-                <p class="text-[10px] text-gray-400 mb-4 font-semibold">야옴 프로필의 스케줄과 자기소개를 수정하는 PIN 코드입니다.</p>
-                <input type="password" id="admin-pin" class="w-full bg-slate-50 border border-slate-200 text-gray-900 rounded-xl focus:ring-1 focus:ring-brand p-3 mb-4 outline-none text-center tracking-widest font-bold text-lg" placeholder="••••••">
+        <div id="admin-login-modal" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-brand-light rounded-2xl shadow-2xl w-11/12 max-w-sm p-6 transform scale-95 transition-transform duration-300 border-2 border-brand-sky">
+                <h3 class="text-xs font-bold text-white mb-1"><i class="fa-solid fa-key text-brand-sky mr-1"></i> 관리인증 패스코드</h3>
+                <p class="text-[10px] text-slate-400 mb-4 font-semibold">야옴 프로필의 스케줄과 자기소개를 수정하는 PIN 코드입니다.</p>
+                <input type="password" id="admin-pin" class="w-full bg-[#05070c] border border-brand-sky/40 text-white rounded-xl focus:ring-1 focus:ring-brand-sky p-3 mb-4 outline-none text-center tracking-widest font-bold text-lg" placeholder="••••••">
                 <div class="flex justify-end gap-2 text-xs font-bold">
-                    <button onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-gray-600 hover:bg-slate-200 transition-colors">취소</button>
-                    <button onclick="checkAdminPin()" class="px-4 py-2.5 rounded-xl bg-brand-sky text-white hover:bg-brand transition-colors">비밀번호 인증</button>
+                    <button onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">취소</button>
+                    <button onclick="checkAdminPin()" class="px-4 py-2.5 rounded-xl bg-brand-sky text-brand-dark hover:bg-white transition-colors">비밀번호 인증</button>
                 </div>
             </div>
         </div>
 
         <!-- Profile Detail Edit Modal -->
-        <div id="profile-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-lg overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[85vh]">
-                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
-                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-2"><i class="fa-solid fa-address-card text-brand-sky"></i> 대표 설정 변경</h3>
-                    <button onclick="closeProfileEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <div id="profile-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-brand-light rounded-2xl shadow-2xl w-11/12 max-w-lg overflow-hidden transform scale-95 transition-transform duration-300 border-2 border-brand-sky flex flex-col max-h-[85vh]">
+                <div class="p-4 flex items-center justify-between border-b border-brand-sky/20 bg-[#05070c]">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-address-card text-brand-sky"></i> 대표 설정 변경</h3>
+                    <button onclick="closeProfileEditModal()" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
                 
                 <div class="p-5 flex-grow overflow-y-auto space-y-4 text-xs font-bold">
                     <!-- Intro Words and Hashtags -->
                     <div>
-                        <h4 class="text-xs text-brand-dark mb-2"><i class="fa-solid fa-star text-brand-accent"></i> 자기소개 텍스트</h4>
-                        <textarea id="edit-profile-intro" rows="4" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-3 outline-none resize-none mb-2 font-medium"></textarea>
+                        <h4 class="text-xs text-white mb-2"><i class="fa-solid fa-star text-brand-accent"></i> 자기소개 텍스트</h4>
+                        <textarea id="edit-profile-intro" rows="4" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-3 outline-none resize-none mb-2 font-medium"></textarea>
                         
-                        <label class="block text-gray-400 mb-1.5 mt-2">태그 키워드 (쉼표 ','로 구분)</label>
-                        <input type="text" id="edit-profile-tags" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-3 outline-none font-semibold">
+                        <label class="block text-slate-400 mb-1.5 mt-2">태그 키워드 (쉼표 ','로 구분)</label>
+                        <input type="text" id="edit-profile-tags" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-3 outline-none font-semibold">
                     </div>
 
-                    <hr class="border-slate-100">
+                    <hr class="border-brand-sky/10">
 
                     <!-- Banner & Social Links Setup -->
                     <div>
-                        <h4 class="text-xs text-brand-dark mb-2"><i class="fa-regular fa-image text-brand-sky mr-1"></i> 대표 아트 배너</h4>
-                        <label class="block text-gray-400 mb-1.5">상단 커버 이미지 URL (비워두면 기본 그라데이션)</label>
-                        <input type="text" id="edit-profile-banner" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-3 outline-none font-semibold mb-3" placeholder="https://...">
+                        <h4 class="text-xs text-white mb-2"><i class="fa-regular fa-image text-brand-sky mr-1"></i> 대표 아트 배너</h4>
+                        <label class="block text-slate-400 mb-1.5">상단 커버 이미지 URL (비워두면 기본 그라데이션)</label>
+                        <input type="text" id="edit-profile-banner" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-3 outline-none font-semibold mb-3" placeholder="https://...">
 
-                        <h4 class="text-xs text-brand-dark mb-2 mt-4"><i class="fa-solid fa-share-nodes text-brand-sky mr-1"></i> 소셜 미디어 링크 연동</h4>
+                        <h4 class="text-xs text-white mb-2 mt-4"><i class="fa-solid fa-share-nodes text-brand-sky mr-1"></i> 소셜 미디어 링크 연동</h4>
                         <div class="space-y-2">
                             <div>
-                                <label class="block text-gray-400 mb-1">숲 방송국 링크</label>
-                                <input type="text" id="edit-profile-soop" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl p-2 outline-none font-semibold">
+                                <label class="block text-slate-400 mb-1">숲 방송국 링크</label>
+                                <input type="text" id="edit-profile-soop" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl p-2 outline-none font-semibold">
                             </div>
                             <div>
-                                <label class="block text-gray-400 mb-1">유튜브 링크</label>
-                                <input type="text" id="edit-profile-youtube" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl p-2 outline-none font-semibold">
+                                <label class="block text-slate-400 mb-1">유튜브 링크</label>
+                                <input type="text" id="edit-profile-youtube" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl p-2 outline-none font-semibold">
                             </div>
                             <div>
-                                <label class="block text-gray-400 mb-1">멜로밍 링크</label>
-                                <input type="text" id="edit-profile-meloming" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl p-2 outline-none font-semibold">
+                                <label class="block text-slate-400 mb-1">멜로밍 링크</label>
+                                <input type="text" id="edit-profile-meloming" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl p-2 outline-none font-semibold">
                             </div>
                             <div>
-                                <label class="block text-gray-400 mb-1">팬심 링크</label>
-                                <input type="text" id="edit-profile-fancim" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl p-2 outline-none font-semibold">
+                                <label class="block text-slate-400 mb-1">팬심 링크</label>
+                                <input type="text" id="edit-profile-fancim" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl p-2 outline-none font-semibold">
                             </div>
                             <div>
-                                <label class="block text-gray-400 mb-1">네이버 팬카페 링크 (비우거나 '준비중' 입력 시 숨김)</label>
-                                <input type="text" id="edit-profile-cafe" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl p-2 outline-none font-semibold">
+                                <label class="block text-slate-400 mb-1">네이버 팬카페 링크 (비우거나 '준비중' 입력 시 숨김)</label>
+                                <input type="text" id="edit-profile-cafe" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl p-2 outline-none font-semibold">
                             </div>
                         </div>
                     </div>
 
-                    <hr class="border-slate-100">
+                    <hr class="border-brand-sky/10">
                     
                     <!-- Dynamic Days / Ddays list -->
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <h4 class="text-xs text-brand-dark"><i class="fa-regular fa-clock text-brand-sky"></i> 기념일 / 생일 구성</h4>
-                            <button type="button" onclick="addEditDdayRow()" class="text-[10px] bg-brand-light border border-brand-sky text-brand font-bold px-2.5 py-1 rounded-lg">
+                            <h4 class="text-xs text-white"><i class="fa-regular fa-clock text-brand-sky"></i> 기념일 / 생일 구성</h4>
+                            <button type="button" onclick="addEditDdayRow()" class="text-[10px] bg-[#05070c] border border-brand-sky text-brand-sky font-bold px-2.5 py-1 rounded-lg">
                                 + 추가
                             </button>
                         </div>
@@ -365,48 +382,48 @@
                         </div>
                     </div>
                 </div>
-                <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 text-xs font-bold">
-                    <button onclick="closeProfileEditModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-gray-600 hover:bg-slate-300 transition-colors">취소</button>
-                    <button onclick="saveProfileChanges()" class="bg-brand-sky text-white px-5 py-2 rounded-xl hover:bg-brand transition-colors">변경사항 저장</button>
+                <div class="p-4 border-t border-brand-sky/20 bg-[#05070c] flex justify-end gap-2 text-xs font-bold">
+                    <button onclick="closeProfileEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">취소</button>
+                    <button onclick="saveProfileChanges()" class="bg-brand-sky text-brand-dark px-5 py-2 rounded-xl hover:bg-white transition-colors">변경사항 저장</button>
                 </div>
             </div>
         </div>
 
         <!-- Notice Edit Modal -->
-        <div id="notice-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-md overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[80vh]">
-                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
-                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-1.5"><i class="fa-solid fa-bullhorn text-brand-sky"></i> 소식판 관리</h3>
-                    <button onclick="closeNoticeEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <div id="notice-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-brand-light rounded-2xl shadow-2xl w-11/12 max-w-md overflow-hidden transform scale-95 transition-transform duration-300 border-2 border-brand-sky flex flex-col max-h-[80vh]">
+                <div class="p-4 flex items-center justify-between border-b border-brand-sky/20 bg-[#05070c]">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-bullhorn text-brand-sky"></i> 소식판 관리</h3>
+                    <button onclick="closeNoticeEditModal()" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
                 <div class="p-4 flex-grow overflow-y-auto space-y-2" id="notice-edit-list"></div>
-                <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2 font-bold text-xs">
+                <div class="p-4 border-t border-brand-sky/20 bg-[#05070c] space-y-2 font-bold text-xs">
                     <div class="flex gap-2">
-                        <select id="new-notice-type" class="bg-white border border-slate-200 text-gray-700 rounded-xl focus:ring-1 focus:ring-brand p-2 outline-none w-24">
+                        <select id="new-notice-type" class="bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-2 outline-none w-24">
                             <option value="공지">공지 📢</option>
                             <option value="필독">필독 📌</option>
                             <option value="일반">일반 🐾</option>
                         </select>
-                        <input type="text" id="new-notice-content" class="flex-grow bg-white border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-2.5 outline-none font-medium" placeholder="알림판 소식을 작성해 주세요...">
+                        <input type="text" id="new-notice-content" class="flex-grow bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-2.5 outline-none font-medium" placeholder="알림판 소식을 작성해 주세요...">
                     </div>
                     <div class="flex gap-2">
-                        <input type="text" id="new-notice-link" class="flex-grow bg-white border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-2.5 outline-none font-medium" placeholder="외부 이동 링크 (선택 / https://...)">
-                        <button onclick="addNewNotice()" class="bg-brand-sky text-white px-5 py-2 rounded-xl hover:bg-brand transition-colors whitespace-nowrap">등록</button>
+                        <input type="text" id="new-notice-link" class="flex-grow bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-2.5 outline-none font-medium" placeholder="외부 이동 링크 (선택 / https://...)">
+                        <button onclick="addNewNotice()" class="bg-brand-sky text-brand-dark px-5 py-2 rounded-xl hover:bg-white transition-colors whitespace-nowrap">등록</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Schedule Edit Modal -->
-        <div id="schedule-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-sm overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[80vh]">
-                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
-                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-1.5"><i class="fa-regular fa-calendar text-brand-sky"></i> 방송 스케줄 변경</h3>
-                    <button onclick="closeScheduleEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <div id="schedule-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-brand-light rounded-2xl shadow-2xl w-11/12 max-w-sm overflow-hidden transform scale-95 transition-transform duration-300 border-2 border-brand-sky flex flex-col max-h-[80vh]">
+                <div class="p-4 flex items-center justify-between border-b border-brand-sky/20 bg-[#05070c]">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-regular fa-calendar text-brand-sky"></i> 방송 스케줄 변경</h3>
+                    <button onclick="closeScheduleEditModal()" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
                 <div class="p-4 flex-grow overflow-y-auto space-y-2.5" id="schedule-edit-list"></div>
-                <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end text-xs font-bold">
-                    <button onclick="saveScheduleChanges()" class="bg-brand-sky text-white px-5 py-2.5 rounded-xl hover:bg-brand transition-colors">스케줄 일괄 적용</button>
+                <div class="p-4 border-t border-brand-sky/20 bg-[#05070c] flex justify-end text-xs font-bold">
+                    <button onclick="saveScheduleChanges()" class="bg-brand-sky text-brand-dark px-5 py-2.5 rounded-xl hover:bg-white transition-colors">스케줄 일괄 적용</button>
                 </div>
             </div>
         </div>
@@ -414,16 +431,16 @@
     </main>
 
     <!-- Footer Section -->
-    <footer class="bg-brand-dark text-white py-8 text-center mt-auto border-t border-white/10">
-        <p class="text-sm text-brand-light font-cute text-xl tracking-wider leading-relaxed">
+    <footer class="bg-[#05070c] text-white py-8 text-center mt-auto border-t border-brand-sky/20">
+        <p class="text-sm text-slate-350 font-cute text-xl tracking-wider leading-relaxed">
             🐾 평생 야옴이랑 평온하게 함께하자 🐾
         </p>
-        <p class="text-[10px] text-gray-400 font-mono mt-3 tracking-tighter uppercase">© 2026 YAOM ALL RIGHTS RESERVED.</p>
-        <p class="text-xs text-brand-accent font-sans mt-2 font-bold tracking-wide">made by.연주아🍀</p>
+        <p class="text-[10px] text-slate-500 font-mono mt-3 tracking-tighter uppercase">© 2026 YAOM ALL RIGHTS RESERVED.</p>
+        <p class="text-xs text-brand-sky font-sans mt-2 font-bold tracking-wide text-shadow-[0_0_8px_rgba(0,240,255,0.4)]">made by.연주아🍀</p>
     </footer>
 
     <!-- Visual Clipboard Notification Toast -->
-    <div id="toast-message" class="fixed bottom-6 right-6 z-[150] bg-brand-dark text-brand-light border border-white/20 font-bold text-xs py-3.5 px-5 rounded-xl shadow-lg transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <div id="toast-message" class="fixed bottom-6 right-6 z-[150] bg-[#05070c] text-brand-sky border-2 border-brand-sky font-bold text-xs py-3.5 px-5 rounded-xl shadow-2xl transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
         <span id="toast-text">변경 완료! ⭐</span>
     </div>
 
@@ -608,14 +625,14 @@
                 element.className = 'sky-particle text-sm select-none';
                 element.style.left = Math.random() * 100 + 'vw';
                 element.style.top = '100vh';
-                element.style.fontSize = Math.random() * (22 - 13) + 13 + 'px';
+                element.style.fontSize = Math.random() * (28 - 18) + 18 + 'px';
                 element.style.animationDuration = Math.random() * (12 - 6) + 6 + 's';
-                element.style.opacity = Math.random() * 0.6 + 0.35;
+                element.style.opacity = Math.random() * 0.85 + 0.55;
                 element.innerText = items[Math.floor(Math.random() * items.length)];
                 
                 container.appendChild(element);
                 setTimeout(() => { element.remove(); }, 12000);
-            }, 2300);
+            }, 1850);
         }
 
         function safeRender(renderFn, name) {
@@ -704,7 +721,7 @@
                 const diffTime = today - targetDate;
                 const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
                 if (diffDays <= 0) return `<span class="text-gray-400 text-xs">데뷔 준비중</span>`;
-                return `<span class="text-brand-dark font-black text-sm">${diffDays}일째</span>`;
+                return `<span class="text-white font-black text-sm">${diffDays}일째</span>`;
             } else {
                 const parts = dateStr.split('-').filter(p => p !== '');
                 if (parts.length < 3) return "날짜 에러";
@@ -766,7 +783,7 @@
             
             const tagsContainer = document.getElementById('profile-tags-container');
             if (tagsContainer) {
-                tagsContainer.innerHTML = (globalProfileData.tags || []).map(tag => `<span class="px-2.5 py-0.5 bg-brand-light text-brand-sky text-xs font-semibold rounded-md">#${tag.trim()}</span>`).join('');
+                tagsContainer.innerHTML = (globalProfileData.tags || []).map(tag => `<span class="px-2.5 py-0.5 bg-[#05070c] text-brand-sky text-xs font-semibold rounded-md border border-brand-sky/20">#${tag.trim()}</span>`).join('');
             }
             
             const ddayContainer = document.getElementById('dday-container');
@@ -774,15 +791,15 @@
                 ddayContainer.innerHTML = '';
                 const ddays = globalProfileData.ddays || defaultProfileData.ddays || [];
                 if (ddays.length === 0) {
-                    ddayContainer.innerHTML = `<div class="text-center text-gray-400 text-xs py-4">등록된 기념일이 없습니다.</div>`;
+                    ddayContainer.innerHTML = `<div class="text-center text-slate-400 text-xs py-4">등록된 기념일이 없습니다.</div>`;
                 } else {
                     ddays.forEach(dday => {
                         const ddayResult = calculateDDayString(dday.type, dday.date);
                         ddayContainer.innerHTML += `
-                            <div class="flex items-center justify-between p-2.5 bg-slate-50/60 rounded-xl border border-slate-100">
+                            <div class="flex items-center justify-between p-2.5 bg-[#05070c]/60 rounded-xl border border-brand-sky/15">
                                 <div class="flex flex-col">
-                                    <span class="text-xs font-bold text-brand-dark">${dday.title}</span>
-                                    <span class="text-[9px] text-gray-400 mt-0.5">${dday.date || ''}</span>
+                                    <span class="text-xs font-bold text-white">${dday.title}</span>
+                                    <span class="text-[9px] text-slate-400 mt-0.5">${dday.date || ''}</span>
                                 </div>
                                 <div class="text-right">${ddayResult}</div>
                             </div>
@@ -796,24 +813,24 @@
             const list = document.getElementById('notice-list');
             if (!list) return;
             list.innerHTML = '';
-            if (globalNoticeData.length === 0) { list.innerHTML = '<li class="text-center text-gray-400 py-6">새로 등록된 소식이 없습니다.</li>'; return; }
+            if (globalNoticeData.length === 0) { list.innerHTML = '<li class="text-center text-slate-400 py-6">새로 등록된 소식이 없습니다.</li>'; return; }
 
             globalNoticeData.forEach(notice => {
-                let badgeClass = 'bg-slate-100 text-gray-500';
-                let itemClass = 'p-3 bg-slate-50/50 rounded-xl hover:bg-brand-light/30 border border-transparent hover:border-slate-100 transition-all';
+                let badgeClass = 'bg-slate-800 text-slate-350 border border-slate-750';
+                let itemClass = 'p-3 bg-[#05070c]/50 rounded-xl hover:bg-brand-sky/5 border border-transparent hover:border-brand-sky/20 transition-all';
                 
                 if (notice.type === '필독') {
-                    badgeClass = 'bg-slate-200 text-brand-dark';
-                    itemClass = 'p-3 bg-slate-100/50 rounded-xl border border-slate-200/60 hover:bg-slate-100 transition-all';
+                    badgeClass = 'bg-brand-sky text-brand-dark';
+                    itemClass = 'p-3 bg-[#05070c]/80 rounded-xl border border-brand-sky/30 hover:bg-brand-sky/5 transition-all';
                 } else if (notice.type === '공지') {
-                    badgeClass = 'bg-brand-light text-brand-sky';
+                    badgeClass = 'bg-slate-900 text-brand-sky border border-brand-sky/30';
                 }
 
                 let linkHtml = '';
                 if (notice.link && notice.link.trim() !== '') {
                     linkHtml = `
                         <div class="mt-2">
-                            <a href="${notice.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-brand-sky hover:underline font-semibold bg-brand-light/40 px-2 py-0.5 rounded">
+                            <a href="${notice.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-brand-sky hover:underline font-semibold bg-[#05070c] px-2 py-0.5 rounded border border-brand-sky/20">
                                 바로 이동 <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
                             </a>
                         </div>
@@ -824,9 +841,9 @@
                     <li class="${itemClass}">
                         <div class="flex justify-between items-center mb-1.5 font-sans">
                             <span class="${badgeClass} text-[9px] px-1.5 py-0.5 rounded font-bold">${notice.type}</span>
-                            <span class="text-[9px] text-gray-400">${notice.date}</span>
+                            <span class="text-[9px] text-slate-400">${notice.date}</span>
                         </div>
-                        <p class="text-xs text-gray-600 leading-relaxed font-medium">${notice.content}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed font-medium">${notice.content}</p>
                         ${linkHtml}
                     </li>
                 `;
@@ -841,16 +858,16 @@
             globalScheduleData.forEach(schedule => {
                 const isRest = schedule.isRest;
                 const dayBadgeClass = isRest
-                    ? 'text-white bg-brand-sky border border-brand-sky'
-                    : 'text-gray-400 bg-slate-50 border border-slate-100';
+                    ? 'text-brand-dark bg-brand-sky border border-brand-sky shadow-[0_0_8px_rgba(0,240,255,0.4)]'
+                    : 'text-slate-300 bg-[#05070c] border border-brand-sky/20';
 
                 const textClass = isRest
                     ? 'text-brand-sky font-bold animate-pulse'
-                    : 'text-gray-600 font-medium';
+                    : 'text-slate-300 font-medium';
 
                 const bgClass = isRest
-                    ? 'bg-brand-light/40 border border-brand-sky/20'
-                    : 'bg-white hover:bg-slate-50/40 border border-transparent';
+                    ? 'bg-brand-sky/5 border border-brand-sky/20'
+                    : 'bg-brand-light hover:bg-[#05070c]/40 border border-transparent';
 
                 list.innerHTML += `
                     <div class="flex items-center justify-between p-2 rounded-xl ${bgClass} transition-all">
@@ -935,24 +952,24 @@
         function renderNoticeEditList() {
             const list = document.getElementById('notice-edit-list'); 
             list.innerHTML = '';
-            if (globalNoticeData.length === 0) { list.innerHTML = '<div class="text-center text-gray-400 py-4">알림이 비어있습니다.</div>'; return; }
+            if (globalNoticeData.length === 0) { list.innerHTML = '<div class="text-center text-slate-400 py-4">알림이 비어있습니다.</div>'; return; }
             
             globalNoticeData.forEach((notice, index) => {
                 let linkBadge = '';
                 if (notice.link && notice.link.trim() !== '') {
-                    linkBadge = `<span class="text-[9px] bg-brand-light text-brand-sky border border-brand-sky px-1.5 py-0.5 rounded truncate max-w-[120px]"><i class="fa-solid fa-link mr-1"></i>외부연결</span>`;
+                    linkBadge = `<span class="text-[9px] bg-[#05070c] text-brand-sky border border-brand-sky/40 px-1.5 py-0.5 rounded truncate max-w-[120px]"><i class="fa-solid fa-link mr-1"></i>외부연결</span>`;
                 }
                 list.innerHTML += `
-                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl flex justify-between items-start gap-3">
+                    <div class="bg-[#05070c]/60 border border-brand-sky/20 p-3 rounded-xl flex justify-between items-start gap-3">
                         <div class="flex-grow min-w-0 text-left font-semibold text-[11px]">
                             <div class="flex items-center gap-2 mb-1 flex-wrap">
-                                <span class="text-[8px] bg-brand-sky text-white px-1.5 py-0.5 rounded font-bold">${notice.type}</span>
-                                <span class="text-[9px] text-gray-400">${notice.date}</span>
+                                <span class="text-[8px] bg-brand-sky text-brand-dark px-1.5 py-0.5 rounded font-bold">${notice.type}</span>
+                                <span class="text-[9px] text-slate-400">${notice.date}</span>
                                 ${linkBadge}
                             </div>
-                            <p class="text-[11px] text-gray-600 break-all leading-normal">${notice.content}</p>
+                            <p class="text-[11px] text-slate-300 break-all leading-normal">${notice.content}</p>
                         </div>
-                        <button onclick="deleteNotice(${index})" class="text-gray-400 hover:text-red-500 p-1 flex-shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        <button onclick="deleteNotice(${index})" class="text-slate-400 hover:text-red-500 p-1 flex-shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></button>
                     </div>
                 `;
             });
@@ -1008,10 +1025,10 @@
             list.innerHTML = '';
             globalScheduleData.forEach((schedule, index) => {
                 list.innerHTML += `
-                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-100 p-2 rounded-xl font-semibold">
+                    <div class="flex items-center gap-3 bg-[#05070c]/60 border border-brand-sky/20 p-2 rounded-xl font-bold">
                         <div class="w-6 text-center text-xs text-brand-sky font-bold">${schedule.day}</div>
-                        <input type="text" id="schedule-input-${index}" value="${schedule.content}" class="flex-grow bg-white border border-slate-200 text-gray-850 text-xs rounded-lg p-1.5 outline-none font-medium">
-                        <label class="flex items-center gap-1 text-[10px] text-gray-400 cursor-pointer flex-shrink-0 font-bold">
+                        <input type="text" id="schedule-input-${index}" value="${schedule.content}" class="flex-grow bg-[#05070c] border border-brand-sky/30 text-slate-200 text-xs rounded-lg p-1.5 outline-none">
+                        <label class="flex items-center gap-1 text-[10px] text-slate-400 cursor-pointer flex-shrink-0">
                             <input type="checkbox" id="schedule-rest-${index}" ${schedule.isRest ? 'checked' : ''} class="w-4 h-4 text-brand rounded focus:ring-brand">휴방
                         </label>
                     </div>
@@ -1074,15 +1091,15 @@
             const ddays = globalProfileData.ddays || defaultProfileData.ddays || [];
             ddays.forEach((dday, index) => {
                 list.innerHTML += `
-                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 font-semibold text-xs">
-                        <input type="text" id="edit-dday-title-${index}" value="${dday.title}" class="w-1/3 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="타이틀">
-                        <select id="edit-dday-type-${index}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-bold">
+                    <div class="flex items-center gap-2 bg-[#05070c]/60 p-2 rounded-xl border border-brand-sky/20 font-bold text-xs">
+                        <input type="text" id="edit-dday-title-${index}" value="${dday.title}" class="w-1/3 bg-[#05070c] border border-brand-sky/20 rounded-lg p-1.5 outline-none font-medium" placeholder="타이틀">
+                        <select id="edit-dday-type-${index}" class="w-1/4 bg-[#05070c] border border-brand-sky/20 rounded-lg p-1.5 outline-none font-bold">
                             <option value="birthday" ${dday.type === 'birthday' ? 'selected' : ''}>생일</option>
                             <option value="anniversary" ${dday.type === 'anniversary' ? 'selected' : ''}>기념일</option>
                             <option value="dday" ${dday.type === 'dday' ? 'selected' : ''}>디데이</option>
                         </select>
-                        <input type="text" id="edit-dday-date-${index}" value="${dday.date || ''}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="예: 2024-02-10">
-                        <button type="button" onclick="deleteEditDdayRow(${index})" class="text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
+                        <input type="text" id="edit-dday-date-${index}" value="${dday.date || ''}" class="w-1/4 bg-[#05070c] border border-brand-sky/20 rounded-lg p-1.5 outline-none font-medium" placeholder="예: 2024-02-10">
+                        <button type="button" onclick="deleteEditDdayRow(${index})" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
                 `;
             });
