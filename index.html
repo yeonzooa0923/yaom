@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Gowun Dodum, Fredoka (둥글고 귀여운 느낌), Noto Sans KR -->
+    <!-- Google Fonts: Gowun Dodum, Fredoka, Noto Sans KR -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     
     <script>
@@ -26,11 +26,11 @@
                     },
                     colors: {
                         brand: {
-                            light: '#f1f5f9',  // 아주 차분하고 깔끔한 그레이시 화이트
-                            sky: '#64748b',    // 차분한 슬레이트 블루 (채도 낮은 파랑)
-                            DEFAULT: '#475569', // 진한 슬레이트 블루 (중간 톤)
-                            dark: '#1e293b',   // 깊은 미드나잇 슬레이트 (다크 어센트)
-                            accent: '#facc15', // 포인트가 될 따뜻한 노란 별빛 컬러 (옐로우)
+                            light: '#f1f5f9',  // 차분한 그레이시 화이트
+                            sky: '#64748b',    // 슬레이트 블루
+                            DEFAULT: '#475569', // 진한 슬레이트 블루
+                            dark: '#1e293b',   // 미드나잇 슬레이트
+                            accent: '#facc15', // 포인트 노란 별빛 컬러
                         }
                     }
                 }
@@ -46,7 +46,7 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
         
-        /* 부드러운 별빛 반짝임 애니메이션 (크기 및 네온 그림자 가시성 강화) */
+        /* 부드러운 별빛 반짝임 애니메이션 */
         @keyframes starGlow {
             0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
             50% { transform: scale(1.3); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
@@ -65,7 +65,7 @@
             animation: yaomFloat 4s infinite ease-in-out;
         }
 
-        /* 잔잔한 우주 광원 파티클 애니메이션 (이모지 흐름 가시성 강화) */
+        /* 우주 광원 파티클 애니메이션 */
         .sky-particle {
             position: absolute;
             pointer-events: none;
@@ -135,14 +135,14 @@
             <div class="bg-white rounded-3xl shadow-lg border border-white/50 overflow-hidden transition-all duration-300">
                 <!-- Cover Banner with Muted Dark Sky Gradation -->
                 <div class="h-32 sm:h-44 w-full relative overflow-hidden bg-gradient-to-r from-[#212f3d] to-[#455a64]">
-                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-40 hidden" alt="배너 이미지">
+                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-80 hidden" alt="배너 이미지">
                     <!-- Subtle stars inside banner -->
                     <div class="absolute inset-0 bg-white/5 backdrop-blur-[1px]"></div>
                     <div class="absolute top-4 right-4 text-white/30 text-xs font-logo tracking-widest select-none">VIRTUAL SINGER</div>
                 </div>
                 
                 <div class="px-6 sm:px-8 pb-6 flex flex-col sm:flex-row relative">
-                    <!-- Avatar Area (Dynamic SOOP profile picture sync) -->
+                    <!-- Avatar Area -->
                     <div class="-mt-16 sm:-mt-20 mb-4 sm:mb-0 sm:mr-6 flex-shrink-0 flex justify-center sm:block relative z-10">
                         <div class="relative">
                             <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-white shadow-md object-cover bg-brand-light yaom-float" 
@@ -165,7 +165,7 @@
                                 <span class="text-xs text-brand-sky font-logo font-medium tracking-wider">YAOM</span>
                             </h1>
                             
-                            <!-- Key Metadata Tags (Clean Gray Grid) -->
+                            <!-- Key Metadata Tags -->
                             <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5 text-[11px] font-semibold text-gray-600">
                                 <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">🎂 생일: 7월 28일</span>
                                 <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">📅 데뷔: 2024.02.10</span>
@@ -428,7 +428,6 @@
 
     <!-- Core JS System with Firebase integration -->
     <script type="module">
-        // Firebase Configuration (야옴님 전용 자격 증명)
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'yaom-profile-app';
         const firebaseConfig = {
             apiKey: "AIzaSyDlf19bHqt3xdz9BSHr-GjOPsBJ_p65ISk",
@@ -439,7 +438,6 @@
             appId: "1:260779797838:web:dbfa58f0e9e2ea2f87421f"
         };
 
-        // 야옴 전용 차분한 채도낮은 블루 디폴트 데이터 구성
         const defaultNoticeData = [
             { type: '필독', date: '2026.07.20', content: '야옴님의 공식 숲 방송 일정 및 데뷔 기념일 계산기가 정상 연동 완료되었습니다! ⭐', typeColor: 'red', link: '' },
             { type: '공지', date: '2026.07.18', content: '야옴 유튜브에서 편안하고 조용한 목소리의 보컬 커버곡들을 들어보세요! 💙', typeColor: 'blue', link: 'https://www.youtube.com/@yaom_0728' }
@@ -472,7 +470,6 @@
             }
         };
 
-        // Local Storage Utilities
         function safeGetStorage(key, defaultValue) {
             try { 
                 const item = window.localStorage.getItem(key); 
@@ -487,20 +484,21 @@
             } catch (e) {}
         }
         
-        // 1. 데이터베이스 대기 없이 즉시 로컬 데이터로 데이터 세팅
+        // 데이터 정합성 보장을 위한 디펜시브 마이그레이션 적용
         let globalNoticeData = safeGetStorage('yaomNoticeData', defaultNoticeData);
         let globalScheduleData = safeGetStorage('yaomScheduleData', defaultScheduleData);
-        let globalProfileData = safeGetStorage('yaomProfileData', defaultProfileData);
+        let globalProfileData = { ...defaultProfileData, ...safeGetStorage('yaomProfileData', defaultProfileData) };
+
+        if (!Array.isArray(globalScheduleData)) globalScheduleData = defaultScheduleData;
+        if (!Array.isArray(globalNoticeData)) globalNoticeData = defaultNoticeData;
         
         let isAdminMode = false;
         let db = null;
         let auth = null;
         let docFuncs = {};
 
-        // 2. 비동기로 안전하게 Firebase 모듈을 로드하는 안티 크래시 함수
         async function fetchSiteData() {
             try {
-                // AdBlocker 등 차단 도구에서 통신이 끊어지더라도 예외가 터져 멈추지 않도록 dynamic import 활용
                 const firebaseApp = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
                 const firebaseAuth = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
                 const firebaseFirestore = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
@@ -518,7 +516,6 @@
                     signInWithCustomToken: firebaseAuth.signInWithCustomToken
                 };
 
-                // 인증 흐름도 오류 발생 시 예외 처리하여 통과
                 let authed = false;
                 try {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -528,7 +525,7 @@
                     }
                     authed = true;
                 } catch (authErr) {
-                    console.warn("Auth deferred due to blocking filter:", authErr.message);
+                    console.warn("Auth deferred:", authErr.message);
                 }
 
                 if (authed) {
@@ -539,7 +536,7 @@
                         const data = docSnap.data();
                         globalNoticeData = data.notice || defaultNoticeData;
                         globalScheduleData = data.schedule || defaultScheduleData;
-                        globalProfileData = data.profile || defaultProfileData;
+                        globalProfileData = { ...defaultProfileData, ...data.profile };
 
                         safeSetStorage('yaomNoticeData', globalNoticeData);
                         safeSetStorage('yaomScheduleData', globalScheduleData);
@@ -553,13 +550,13 @@
                         await docFuncs.setDoc(docRef, initialPayload);
                     }
                     
-                    // DB에서 가져온 최신 정보로 재렌더링 수행
-                    renderProfile();
-                    renderNotice();
-                    renderSchedule();
+                    // DB 연동 최신 데이터 적용하여 격리형 안전 렌더링 호출
+                    safeRender(renderProfile, 'profile');
+                    safeRender(renderNotice, 'notice');
+                    safeRender(renderSchedule, 'schedule');
                 }
             } catch (error) {
-                console.warn("DB offline or AdBlocker interference. Using fully stable local fallback mode.");
+                console.warn("DB offline or AdBlocker block. Operating in safe local mode.");
             }
         }
 
@@ -576,7 +573,6 @@
             }
         }
 
-        // 배경을 수놓는 글리터 이모지들을 훨씬 더 잘 보이고 매끄럽게 흐르도록 설정 상향
         function generateBgGlitter() {
             const container = document.getElementById('sky-bg');
             if (!container) return;
@@ -587,14 +583,22 @@
                 element.className = 'sky-particle text-sm select-none';
                 element.style.left = Math.random() * 100 + 'vw';
                 element.style.top = '100vh';
-                element.style.fontSize = Math.random() * (22 - 13) + 13 + 'px'; // 크기 더 뚜렷하게 업그레이드
+                element.style.fontSize = Math.random() * (22 - 13) + 13 + 'px';
                 element.style.animationDuration = Math.random() * (12 - 6) + 6 + 's';
-                element.style.opacity = Math.random() * 0.6 + 0.35; // 선명한 존재감 부여
+                element.style.opacity = Math.random() * 0.6 + 0.35;
                 element.innerText = items[Math.floor(Math.random() * items.length)];
                 
                 container.appendChild(element);
                 setTimeout(() => { element.remove(); }, 12000);
             }, 2300);
+        }
+
+        function safeRender(renderFn, name) {
+            try {
+                renderFn();
+            } catch (error) {
+                console.error(`Render failed for [${name}]:`, error);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -607,12 +611,12 @@
                 });
             }
 
-            // [최적화 핵심] Firestore 로드를 기다리지 않고 화면을 먼저 무조건 렌더링!
-            renderProfile();
-            renderNotice();
-            renderSchedule();
+            // 첫 로딩 시 로컬 데이터를 이용하여 예외 없이 무조건 선 그리기 실행
+            safeRender(renderProfile, 'profile');
+            safeRender(renderNotice, 'notice');
+            safeRender(renderSchedule, 'schedule');
 
-            // 백그라운드 비동기로 데이터 업데이트 실행 (실패하거나 차단되어도 절대 지장 없음)
+            // 비동기로 원격 Firebase 데이터 동기화
             fetchSiteData();
         });
 
@@ -632,14 +636,25 @@
         }
 
         function calculateDDayString(type, dateStr) {
+            if (!dateStr || typeof dateStr !== 'string') return "날짜 에러";
             const today = new Date();
             today.setHours(0,0,0,0);
             
             if (type === 'birthday') {
                 const parts = dateStr.split('-');
                 if (parts.length < 2) return "날짜 에러";
-                const month = parseInt(parts[0], 10) - 1;
-                const day = parseInt(parts[1], 10);
+                
+                let month = 0;
+                let day = 1;
+                if (parts.length === 2) {
+                    month = parseInt(parts[0], 10) - 1;
+                    day = parseInt(parts[1], 10);
+                } else if (parts.length === 3) {
+                    month = parseInt(parts[1], 10) - 1;
+                    day = parseInt(parts[2], 10);
+                } else {
+                    return "날짜 에러";
+                }
                 
                 let targetYear = today.getFullYear();
                 let targetDate = new Date(targetYear, month, day);
@@ -687,6 +702,7 @@
                 if (globalProfileData.bannerUrl && globalProfileData.bannerUrl.trim() !== '') {
                     bannerImg.src = globalProfileData.bannerUrl;
                     bannerImg.classList.remove('hidden');
+                    bannerImg.style.opacity = '0.9';
                 } else {
                     bannerImg.classList.add('hidden');
                 }
@@ -718,7 +734,7 @@
             }
 
             const introEl = document.getElementById('profile-intro-text');
-            if (introEl) introEl.textContent = globalProfileData.introText;
+            if (introEl) introEl.textContent = globalProfileData.introText || '';
             
             const tagsContainer = document.getElementById('profile-tags-container');
             if (tagsContainer) {
@@ -738,7 +754,7 @@
                             <div class="flex items-center justify-between p-2.5 bg-slate-50/60 rounded-xl border border-slate-100">
                                 <div class="flex flex-col">
                                     <span class="text-xs font-bold text-brand-dark">${dday.title}</span>
-                                    <span class="text-[9px] text-gray-400 mt-0.5">${dday.date}</span>
+                                    <span class="text-[9px] text-gray-400 mt-0.5">${dday.date || ''}</span>
                                 </div>
                                 <div class="text-right">${ddayResult}</div>
                             </div>
@@ -848,7 +864,7 @@
 
         function checkAdminPin() {
             const pin = document.getElementById('admin-pin').value;
-            // 비밀번호 201720으로 완벽 변경
+            // 지정된 인증 PIN인 "201720"으로 확인
             if (pin === '201720') { 
                 isAdminMode = true; 
                 closeAdminLoginModal();
@@ -932,14 +948,14 @@
             contentInput.value = ''; 
             linkInput.value = '';
             renderNoticeEditList(); 
-            renderNotice();
+            safeRender(renderNotice, 'notice');
         }
 
         function deleteNotice(index) { 
             globalNoticeData.splice(index, 1); 
             updateFirestore('notice', globalNoticeData); 
             renderNoticeEditList(); 
-            renderNotice(); 
+            safeRender(renderNotice, 'notice'); 
         }
 
         function openScheduleEditModal() {
@@ -983,7 +999,7 @@
                 schedule.isRest = isRest;
             });
             updateFirestore('schedule', globalScheduleData); 
-            renderSchedule(); 
+            safeRender(renderSchedule, 'schedule'); 
             closeScheduleEditModal();
             showToast("방송 일정이 업데이트 되었습니다. 📅");
         }
@@ -1037,7 +1053,7 @@
                             <option value="anniversary" ${dday.type === 'anniversary' ? 'selected' : ''}>기념일</option>
                             <option value="dday" ${dday.type === 'dday' ? 'selected' : ''}>디데이</option>
                         </select>
-                        <input type="text" id="edit-dday-date-${index}" value="${dday.date}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="예: 2024-02-10">
+                        <input type="text" id="edit-dday-date-${index}" value="${dday.date || ''}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="예: 2024-02-10">
                         <button type="button" onclick="deleteEditDdayRow(${index})" class="text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
                 `;
@@ -1087,12 +1103,12 @@
             globalProfileData.ddays = savedDdays;
 
             updateFirestore('profile', globalProfileData); 
-            renderProfile(); 
+            safeRender(renderProfile, 'profile'); 
             closeProfileEditModal();
             showToast("야옴 프로필 데이터가 수정되었습니다. 💙");
         }
 
-        // Global function bindings
+        // Global window interface bindings
         window.openProfileEditModal = openProfileEditModal;
         window.closeProfileEditModal = closeProfileEditModal;
         window.saveProfileChanges = saveProfileChanges;
