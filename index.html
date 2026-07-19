@@ -13,7 +13,7 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Gowun Dodum, Fredoka, Noto Sans KR -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght=500;600;700&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -28,8 +28,8 @@
                     colors: {
                         brand: {
                             light: '#0d1527',  // 깊은 네이비 블랙 카드 배경
-                            sky: '#00f0ff',    // 밝은 일렉트릭 네온 블루 (Cyan)
-                            DEFAULT: '#0055ff', // 로열 네온 블루
+                            sky: '#6a8abd',    // 요청하신 분위기 있는 슬레이트 블루 (#6a8abd)
+                            DEFAULT: '#254e70', // 차분한 딥 블루
                             dark: '#05070c',   // 매트 블랙 백그라운드
                             accent: '#facc15', // 포인트 노란 별빛 컬러
                         }
@@ -45,7 +45,7 @@
         /* 네온 블루 스크롤바 */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #05070c; }
-        ::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 9999px; box-shadow: 0 0 4px #00f0ff; }
+        ::-webkit-scrollbar-thumb { background: #6a8abd; border-radius: 9999px; box-shadow: 0 0 4px #6a8abd; }
         
         /* 부드러운 별빛 반짝임 애니메이션 */
         @keyframes starGlow {
@@ -66,19 +66,19 @@
             animation: yaomFloat 4s infinite ease-in-out;
         }
 
-        /* 네온 테두리 호흡 펄스 효과 (image_c07f82.jpg 스타일 블루 버전) */
+        /* 채도 낮은 블루 네온 테두리 호흡 효과 (#6a8abd 기반) */
         @keyframes neonPulse {
             0%, 100% { 
-                border-color: rgba(0, 240, 255, 0.7);
-                box-shadow: 0 0 10px rgba(0, 240, 255, 0.25), inset 0 0 4px rgba(0, 240, 255, 0.1); 
+                border-color: rgba(106, 138, 189, 0.6);
+                box-shadow: 0 0 8px rgba(106, 138, 189, 0.2), inset 0 0 3px rgba(106, 138, 189, 0.1); 
             }
             50% { 
-                border-color: rgba(0, 240, 255, 1);
-                box-shadow: 0 0 20px rgba(0, 240, 255, 0.55), inset 0 0 8px rgba(0, 240, 255, 0.2); 
+                border-color: rgba(106, 138, 189, 0.9);
+                box-shadow: 0 0 16px rgba(106, 138, 189, 0.4), inset 0 0 6px rgba(106, 138, 189, 0.15); 
             }
         }
         .neon-border {
-            border: 2px solid rgba(0, 240, 255, 0.8);
+            border: 2px solid rgba(106, 138, 189, 0.7);
             animation: neonPulse 3.5s infinite ease-in-out;
         }
 
@@ -119,13 +119,13 @@
                     <a href="#schedule" class="text-slate-200 hover:text-brand-sky px-3 py-2 rounded-xl transition-all hover:bg-brand-sky/10">방송 일정</a>
                     
                     <!-- Admin authentication icon -->
-                    <button onclick="openAdminLoginModal()" class="text-slate-450 hover:text-brand-sky p-2 transition-colors" title="관리자 모드">
+                    <button onclick="openAdminLoginModal()" class="text-slate-400 hover:text-brand-sky p-2 transition-colors" title="관리자 모드">
                         <i class="fa-solid fa-lock text-sm"></i>
                     </button>
                 </nav>
                 <!-- Mobile Navigation Button -->
                 <div class="md:hidden flex items-center gap-2">
-                    <button onclick="openAdminLoginModal()" class="text-slate-450 hover:text-brand-sky p-2 transition-colors">
+                    <button onclick="openAdminLoginModal()" class="text-slate-400 hover:text-brand-sky p-2 transition-colors">
                         <i class="fa-solid fa-lock text-sm"></i>
                     </button>
                     <button id="mobile-menu-btn" class="text-slate-200 focus:outline-none p-2 rounded-xl hover:bg-brand-sky/10">
@@ -163,9 +163,9 @@
                     <!-- Avatar Area -->
                     <div class="-mt-16 sm:-mt-20 mb-4 sm:mb-0 sm:mr-6 flex-shrink-0 flex justify-center sm:block relative z-10">
                         <div class="relative">
-                            <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-[#00f0ff] shadow-lg object-cover bg-brand-dark yaom-float" 
+                            <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-[#6a8abd] shadow-lg object-cover bg-brand-dark yaom-float" 
                                  src="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" 
-                                 onerror="this.src='https://placehold.co/400x400/0b132b/00f0ff?text=Yaom'" 
+                                 onerror="this.src='https://placehold.co/400x400/0b132b/6a8abd?text=Yaom'" 
                                  alt="야옴 프로필 이미지">
                             <span class="absolute bottom-1 right-1 bg-brand-sky text-brand-dark text-[10px] font-bold px-2 py-0.5 rounded-full shadow border border-brand-dark">SINGER</span>
                         </div>
@@ -399,7 +399,7 @@
                 <div class="p-4 flex-grow overflow-y-auto space-y-2" id="notice-edit-list"></div>
                 <div class="p-4 border-t border-brand-sky/20 bg-[#05070c] space-y-2 font-bold text-xs">
                     <div class="flex gap-2">
-                        <select id="new-notice-type" class="bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-2 outline-none w-24">
+                        <select id="new-notice-type" class="bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-2 outline-none w-24 font-bold">
                             <option value="공지">공지 📢</option>
                             <option value="필독">필독 📌</option>
                             <option value="일반">일반 🐾</option>
@@ -432,11 +432,11 @@
 
     <!-- Footer Section -->
     <footer class="bg-[#05070c] text-white py-8 text-center mt-auto border-t border-brand-sky/20">
-        <p class="text-sm text-slate-350 font-cute text-xl tracking-wider leading-relaxed">
+        <p class="text-sm text-slate-300 font-cute text-xl tracking-wider leading-relaxed">
             🐾 평생 야옴이랑 평온하게 함께하자 🐾
         </p>
         <p class="text-[10px] text-slate-500 font-mono mt-3 tracking-tighter uppercase">© 2026 YAOM ALL RIGHTS RESERVED.</p>
-        <p class="text-xs text-brand-sky font-sans mt-2 font-bold tracking-wide text-shadow-[0_0_8px_rgba(0,240,255,0.4)]">made by.연주아🍀</p>
+        <p class="text-xs text-brand-sky font-sans mt-2 font-bold tracking-wide text-shadow-[0_0_8px_rgba(106,138,189,0.4)]">made by.연주아🍀</p>
     </footer>
 
     <!-- Visual Clipboard Notification Toast -->
@@ -858,7 +858,7 @@
             globalScheduleData.forEach(schedule => {
                 const isRest = schedule.isRest;
                 const dayBadgeClass = isRest
-                    ? 'text-brand-dark bg-brand-sky border border-brand-sky shadow-[0_0_8px_rgba(0,240,255,0.4)]'
+                    ? 'text-brand-dark bg-brand-sky border border-brand-sky shadow-[0_0_8px_rgba(106,138,189,0.4)]'
                     : 'text-slate-300 bg-[#05070c] border border-brand-sky/20';
 
                 const textClass = isRest
