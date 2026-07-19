@@ -48,8 +48,8 @@
         
         /* 부드러운 별빛 반짝임 애니메이션 (크기 및 네온 그림자 가시성 강화) */
         @keyframes starGlow {
-            0%, 100% { opacity: 0.7; transform: scale(1); filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
-            50% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
+            50% { transform: scale(1.3); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
         }
         .star-glow {
             animation: starGlow 2.5s infinite ease-in-out;
@@ -186,7 +186,7 @@
                                class="w-10 h-10 rounded-xl bg-[#ff0000]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff0000] transition-all shadow-sm" title="유튜브">
                                 <i class="fa-brands fa-youtube text-base"></i>
                             </a>
-                            <!-- Meloming Link (음표 아이콘으로 변경) -->
+                            <!-- Meloming Link (음표 아이콘) -->
                             <a id="link-meloming" href="https://meloming.com/channel/yaom" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#6366f1]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#6366f1] transition-all shadow-sm" title="멜로밍">
                                 <i class="fa-solid fa-music text-sm"></i>
@@ -271,7 +271,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="text-brand-sky">📅</span>
-                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">주간 일정표</h2>
+                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">방송 일정</h2>
                         </div>
                         <button id="admin-schedule-edit-btn" onclick="openScheduleEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="일정 수정">
                             <i class="fa-solid fa-pen-to-square text-xs"></i>
@@ -426,13 +426,9 @@
         <span id="toast-text">변경 완료! ⭐</span>
     </div>
 
-    <!-- Core JS System with Firebase placeholder and LocalStorage capability -->
+    <!-- Core JS System with Firebase integration -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Firebase Configuration (야옴님이 신규 전달해주신 DB 정보 적용)
+        // Firebase Configuration (야옴님 전용 자격 증명)
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'yaom-profile-app';
         const firebaseConfig = {
             apiKey: "AIzaSyDlf19bHqt3xdz9BSHr-GjOPsBJ_p65ISk",
@@ -442,10 +438,6 @@
             messagingSenderId: "260779797838",
             appId: "1:260779797838:web:dbfa58f0e9e2ea2f87421f"
         };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
 
         // 야옴 전용 차분한 채도낮은 블루 디폴트 데이터 구성
         const defaultNoticeData = [
@@ -465,7 +457,7 @@
         
         const defaultProfileData = {
             bannerUrl: "",
-            introText: "반가워요! 차분하고 맑은 오디오로 노래하는 버추얼 싱어 야옴입니다! 🐾\n감성 가득한 무대 and 활기차고 따뜻한 소통으로 꽁냥이 여러분을 찾아갑니다 ✨\n매주 업로드되는 주간 스케줄을 확인해 주시고 꼭 함께해 주세요! 💙",
+            introText: "반가워요! 차분하고 맑은 오디오로 노래하는 버추얼 싱어 야옴입니다! 🐾\n감성 가득한 무대와 활기차고 따뜻한 소통으로 꽁냥이 여러분을 찾아갑니다 ✨\n매주 업로드되는 주간 스케줄을 확인해 주시고 꼭 함께해 주세요! 💙",
             tags: ["버추얼싱어", "ENFP방장", "꽁냥이모여라", "슬레이트블루"],
             ddays: [
                 { title: "🎂 야옴 탄생일", type: "birthday", date: "07-28" },
@@ -479,12 +471,6 @@
                 cafe: "https://cafe.naver.com/vbbd"
             }
         };
-        
-        let globalNoticeData = [];
-        let globalScheduleData = [];
-        let globalProfileData = {};
-        
-        let isAdminMode = false;
 
         // Local Storage Utilities
         function safeGetStorage(key, defaultValue) {
@@ -500,75 +486,90 @@
                 window.localStorage.setItem(key, JSON.stringify(value)); 
             } catch (e) {}
         }
+        
+        // 1. 데이터베이스 대기 없이 즉시 로컬 데이터로 데이터 세팅
+        let globalNoticeData = safeGetStorage('yaomNoticeData', defaultNoticeData);
+        let globalScheduleData = safeGetStorage('yaomScheduleData', defaultScheduleData);
+        let globalProfileData = safeGetStorage('yaomProfileData', defaultProfileData);
+        
+        let isAdminMode = false;
+        let db = null;
+        let auth = null;
+        let docFuncs = {};
 
-        // RULE 1: 지장 없는 필수 규칙 경로 적용 (/artifacts/{appId}/public/data/{collectionName}/{documentId})
-        const getOndanaDocRef = () => doc(db, 'artifacts', appId, 'public', 'data', 'profile', 'yaom-profile-content');
-
-        // RULE 3: Firestore 접근 전 토큰 또는 익명 로그인 먼저 획득
-        async function authenticate() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                return true;
-            } catch (error) {
-                console.warn("DB Auth failure, using fallback:", error.message);
-                return false;
-            }
-        }
-
+        // 2. 비동기로 안전하게 Firebase 모듈을 로드하는 안티 크래시 함수
         async function fetchSiteData() {
             try {
-                const authed = await authenticate();
-                if (!authed) {
-                    fallbackToLocal();
-                    return;
-                }
-                
-                const docRef = getOndanaDocRef();
-                const docSnap = await getDoc(docRef);
-                
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    globalNoticeData = data.notice || defaultNoticeData;
-                    globalScheduleData = data.schedule || defaultScheduleData;
-                    globalProfileData = data.profile || defaultProfileData;
+                // AdBlocker 등 차단 도구에서 통신이 끊어지더라도 예외가 터져 멈추지 않도록 dynamic import 활용
+                const firebaseApp = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                const firebaseAuth = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                const firebaseFirestore = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
 
-                    safeSetStorage('yaomNoticeData', globalNoticeData);
-                    safeSetStorage('yaomScheduleData', globalScheduleData);
-                    safeSetStorage('yaomProfileData', globalProfileData);
-                } else {
-                    const initialPayload = {
-                        notice: defaultNoticeData,
-                        schedule: defaultScheduleData,
-                        profile: defaultProfileData
-                    };
-                    await setDoc(docRef, initialPayload);
-                    globalNoticeData = defaultNoticeData;
-                    globalScheduleData = defaultScheduleData;
-                    globalProfileData = defaultProfileData;
+                const app = firebaseApp.initializeApp(firebaseConfig);
+                db = firebaseFirestore.getFirestore(app);
+                auth = firebaseAuth.getAuth(app);
+
+                docFuncs = {
+                    doc: firebaseFirestore.doc,
+                    getDoc: firebaseFirestore.getDoc,
+                    setDoc: firebaseFirestore.setDoc,
+                    updateDoc: firebaseFirestore.updateDoc,
+                    signInAnonymously: firebaseAuth.signInAnonymously,
+                    signInWithCustomToken: firebaseAuth.signInWithCustomToken
+                };
+
+                // 인증 흐름도 오류 발생 시 예외 처리하여 통과
+                let authed = false;
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await docFuncs.signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await docFuncs.signInAnonymously(auth);
+                    }
+                    authed = true;
+                } catch (authErr) {
+                    console.warn("Auth deferred due to blocking filter:", authErr.message);
+                }
+
+                if (authed) {
+                    const docRef = docFuncs.doc(db, 'artifacts', appId, 'public', 'data', 'profile', 'yaom-profile-content');
+                    const docSnap = await docFuncs.getDoc(docRef);
+                    
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        globalNoticeData = data.notice || defaultNoticeData;
+                        globalScheduleData = data.schedule || defaultScheduleData;
+                        globalProfileData = data.profile || defaultProfileData;
+
+                        safeSetStorage('yaomNoticeData', globalNoticeData);
+                        safeSetStorage('yaomScheduleData', globalScheduleData);
+                        safeSetStorage('yaomProfileData', globalProfileData);
+                    } else {
+                        const initialPayload = {
+                            notice: defaultNoticeData,
+                            schedule: defaultScheduleData,
+                            profile: defaultProfileData
+                        };
+                        await docFuncs.setDoc(docRef, initialPayload);
+                    }
+                    
+                    // DB에서 가져온 최신 정보로 재렌더링 수행
+                    renderProfile();
+                    renderNotice();
+                    renderSchedule();
                 }
             } catch (error) {
-                console.warn("DB offline. Using local storage:", error.message);
-                fallbackToLocal();
+                console.warn("DB offline or AdBlocker interference. Using fully stable local fallback mode.");
             }
-        }
-
-        function fallbackToLocal() {
-            globalNoticeData = safeGetStorage('yaomNoticeData', defaultNoticeData);
-            globalScheduleData = safeGetStorage('yaomScheduleData', defaultScheduleData);
-            globalProfileData = safeGetStorage('yaomProfileData', defaultProfileData);
         }
 
         async function updateFirestore(key, data) {
             safeSetStorage(`yaom${key.charAt(0).toUpperCase() + key.slice(1)}Data`, data);
             
-            if (auth.currentUser) {
+            if (auth && auth.currentUser) {
                 try { 
-                    const docRef = getOndanaDocRef();
-                    await updateDoc(docRef, { [key]: data }); 
+                    const docRef = docFuncs.doc(db, 'artifacts', appId, 'public', 'data', 'profile', 'yaom-profile-content');
+                    await docFuncs.updateDoc(docRef, { [key]: data }); 
                 } catch (error) { 
                     console.warn("Sync deferred:", error.message);
                 }
@@ -596,7 +597,7 @@
             }, 2300);
         }
 
-        document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
             generateBgGlitter();
 
             const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -606,11 +607,13 @@
                 });
             }
 
-            await fetchSiteData();
-            
+            // [최적화 핵심] Firestore 로드를 기다리지 않고 화면을 먼저 무조건 렌더링!
             renderProfile();
             renderNotice();
             renderSchedule();
+
+            // 백그라운드 비동기로 데이터 업데이트 실행 (실패하거나 차단되어도 절대 지장 없음)
+            fetchSiteData();
         });
 
         function showToast(message) {
@@ -1089,6 +1092,7 @@
             showToast("야옴 프로필 데이터가 수정되었습니다. 💙");
         }
 
+        // Global function bindings
         window.openProfileEditModal = openProfileEditModal;
         window.closeProfileEditModal = closeProfileEditModal;
         window.saveProfileChanges = saveProfileChanges;
