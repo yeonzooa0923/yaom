@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>야옴 프로필 💙✨</title>
+    
+    <!-- 브라우저 탭 아이콘 (파비콘) - 야옴님 공식 SOOP 프로필 이미지 연동 -->
+    <link rel="icon" href="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" type="image/jpeg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Gowun Dodum, Fredoka (둥글고 귀여운 느낌), Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Gowun Dodum', 'Noto Sans KR', 'sans-serif'],
+                        cute: ['Gaegu', 'sans-serif'],
+                        logo: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#f1f5f9',  // 아주 차분하고 깔끔한 그레이시 화이트
+                            sky: '#64748b',    // 차분한 슬레이트 블루 (채도 낮은 파랑)
+                            DEFAULT: '#475569', // 진한 슬레이트 블루 (중간 톤)
+                            dark: '#1e293b',   // 깊은 미드나잇 슬레이트 (다크 어센트)
+                            accent: '#facc15', // 포인트가 될 따뜻한 노란 별빛 컬러 (옐로우)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* 채도 낮은 블루/슬레이트 스크롤바 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
+        
+        /* 부드러운 별빛 반짝임 애니메이션 (크기 및 네온 그림자 가시성 강화) */
+        @keyframes starGlow {
+            0%, 100% { opacity: 0.7; transform: scale(1); filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
+            50% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+        }
+        .star-glow {
+            animation: starGlow 2.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        /* 둥실둥실 야옴 바운스 효과 */
+        @keyframes yaomFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .yaom-float {
+            animation: yaomFloat 4s infinite ease-in-out;
+        }
+
+        /* 잔잔한 우주 광원 파티클 애니메이션 (이모지 흐름 가시성 강화) */
+        .sky-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: rise linear forwards;
+        }
+        @keyframes rise {
+            0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+            50% { opacity: 0.65; }
+            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-[#2e3d52] via-[#3d4f66] to-[#4e637d] text-gray-800 font-sans text-base antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Background stars & light particles container -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-20" id="sky-bg"></div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 border-b border-brand-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Brand Name -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <span class="star-glow text-lg text-brand-accent">⭐</span>
+                        <span class="text-brand-dark font-logo text-xl tracking-widest font-black uppercase pt-0.5 group-hover:text-brand-sky transition-colors">YAOM</span>
+                        <span class="text-xs bg-brand text-white px-2.5 py-0.5 rounded-full font-bold tracking-tight">꽁냥이 🐾</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu Links -->
+                <nav class="hidden md:flex space-x-6 items-center font-bold text-xs tracking-wider uppercase">
+                    <a href="#profile" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">프로필</a>
+                    <a href="#notice" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">소식 및 공지</a>
+                    <a href="#schedule" class="text-brand-dark hover:text-brand px-3 py-2 rounded-xl transition-all hover:bg-brand-light">방송 일정</a>
+                    <!-- Admin authentication icon -->
+                    <button onclick="openAdminLoginModal()" class="text-gray-400 hover:text-brand-accent p-2 transition-colors" title="관리자 모드">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </button>
+                </nav>
+                <!-- Mobile Navigation Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="openAdminLoginModal()" class="text-gray-400 hover:text-brand-accent p-2 transition-colors">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-brand-dark focus:outline-none p-2 rounded-xl hover:bg-brand-light">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Expandable Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brand-light">
+            <div class="px-4 pt-2 pb-4 space-y-1.5 font-bold text-sm">
+                <a href="#profile" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">프로필</a>
+                <a href="#notice" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">소식 및 공지</a>
+                <a href="#schedule" class="block text-brand-dark hover:bg-brand-light px-4 py-3 rounded-xl">방송 일정</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8 relative z-10">
+
+        <!-- 1. Profile Section -->
+        <section id="profile" class="scroll-mt-20 flex flex-col gap-6">
+            
+            <!-- Hero Header Card (Clean & Simple Muted Premium Design) -->
+            <div class="bg-white rounded-3xl shadow-lg border border-white/50 overflow-hidden transition-all duration-300">
+                <!-- Cover Banner with Muted Dark Sky Gradation -->
+                <div class="h-32 sm:h-44 w-full relative overflow-hidden bg-gradient-to-r from-[#212f3d] to-[#455a64]">
+                    <!-- Subtle stars inside banner -->
+                    <div class="absolute inset-0 bg-white/5 backdrop-blur-[1px]"></div>
+                    <div class="absolute top-4 right-4 text-white/30 text-xs font-logo tracking-widest select-none">VIRTUAL SINGER</div>
+                </div>
+                
+                <div class="px-6 sm:px-8 pb-6 flex flex-col sm:flex-row relative">
+                    <!-- Avatar Area (Dynamic SOOP profile picture sync) -->
+                    <div class="-mt-16 sm:-mt-20 mb-4 sm:mb-0 sm:mr-6 flex-shrink-0 flex justify-center sm:block relative z-10">
+                        <div class="relative">
+                            <img class="h-28 w-28 sm:h-36 sm:w-36 rounded-full border-4 border-white shadow-md object-cover bg-brand-light yaom-float" 
+                                 src="https://stimg.afreecatv.com/LOGO/ya/yaom0728/yaom0728.jpg" 
+                                 onerror="this.src='https://placehold.co/400x400/475569/ffffff?text=Yaom'" 
+                                 alt="야옴 프로필 이미지">
+                            <span class="absolute bottom-1 right-1 bg-brand-sky text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow border border-white">SINGER</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Profile Details -->
+                    <div class="pt-2 sm:pt-4 flex-grow text-center sm:text-left flex flex-col sm:justify-between">
+                        <div>
+                            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-2">
+                                <span class="bg-brand-light text-brand font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight"><i class="fa-solid fa-microphone"></i> 버추얼 싱어</span>
+                                <span class="bg-slate-100 text-brand-sky font-bold px-2.5 py-0.5 rounded-lg text-[10px] tracking-tight"><i class="fa-solid fa-heart"></i> 소통 & 종합 게임</span>
+                            </div>
+                            <h1 class="text-3xl font-bold text-brand-dark mb-2.5 flex items-baseline justify-center sm:justify-start gap-2">
+                                야옴
+                                <span class="text-xs text-brand-sky font-logo font-medium tracking-wider">YAOM</span>
+                            </h1>
+                            
+                            <!-- Key Metadata Tags (Clean Gray Grid) -->
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5 text-[11px] font-semibold text-gray-600">
+                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">🎂 생일: 7월 28일</span>
+                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">📅 데뷔: 2024.02.10</span>
+                                <span class="px-3 py-1 bg-slate-50 rounded-lg border border-slate-100">⚡ MBTI: ENFP</span>
+                                <span class="px-3 py-1 bg-brand-sky text-white rounded-lg">🐾 팬닉: 꽁냥이</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Integration Links (Small Rounded Square Design) -->
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-2 border-t border-slate-100">
+                            <!-- SOOP Link -->
+                            <a href="https://www.sooplive.com/station/yaom0728" target="_blank" 
+                               class="w-10 h-10 rounded-xl bg-[#1aa7ec]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#1aa7ec] transition-all shadow-sm" title="숲 방송국">
+                                <i class="fa-solid fa-tv text-sm"></i>
+                            </a>
+                            <!-- YouTube Link -->
+                            <a href="https://www.youtube.com/@yaom_0728" target="_blank" 
+                               class="w-10 h-10 rounded-xl bg-[#ff0000]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff0000] transition-all shadow-sm" title="유튜브">
+                                <i class="fa-brands fa-youtube text-base"></i>
+                            </a>
+                            <!-- Meloming Link (음표 아이콘으로 변경) -->
+                            <a href="https://meloming.com/channel/yaom" target="_blank" 
+                               class="w-10 h-10 rounded-xl bg-[#6366f1]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#6366f1] transition-all shadow-sm" title="멜로밍">
+                                <i class="fa-solid fa-music text-sm"></i>
+                            </a>
+                            <!-- Fancim Link -->
+                            <a href="https://fancim.me/celeb/profile.aspx?cu_id=yaom" target="_blank" 
+                               class="w-10 h-10 rounded-xl bg-[#ff4a79]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff4a79] transition-all shadow-sm" title="팬심">
+                                <i class="fa-solid fa-gift text-sm"></i>
+                            </a>
+                            <!-- Naver Cafe Link -->
+                            <a href="https://cafe.naver.com/vbbd" target="_blank" 
+                               class="w-10 h-10 rounded-xl bg-[#03cf5d]/90 text-white flex items-center justify-center hover:scale-105 hover:bg-[#03cf5d] transition-all shadow-sm" title="공식 팬카페 ☕">
+                                <i class="fa-solid fa-mug-hot text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Introduction Card -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-white/50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-50 pb-2">
+                            <h3 class="flex items-center gap-2 text-sm font-bold text-brand-dark">
+                                <span class="text-brand-sky">💙</span> 자기소개
+                            </h3>
+                            <!-- Admin editing trigger for profile -->
+                            <button id="admin-profile-edit-btn" onclick="openProfileEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="자기소개 관리">
+                                <i class="fa-solid fa-pen-to-square text-xs"></i>
+                            </button>
+                        </div>
+                        <p id="profile-intro-text" class="text-xs sm:text-sm leading-relaxed mb-4 text-gray-650 whitespace-pre-wrap font-medium">
+                            반가워요! 차분하고 맑은 오디오로 노래하는 버추얼 싱어 야옴입니다! 🐾<br>감성 가득한 무대와 활기차고 따뜻한 소통으로 꽁냥이 여러분을 찾아갑니다 ✨<br>매주 업로드되는 주간 스케줄을 확인해 주시고 꼭 함께해 주세요! 💙
+                        </p>
+                    </div>
+                    <div id="profile-tags-container" class="flex flex-wrap gap-1 pt-3 border-t border-slate-50">
+                        <!-- JS generated tags -->
+                    </div>
+                </div>
+
+                <!-- D-Day Card -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-white/50 flex flex-col justify-between">
+                    <div>
+                        <h3 class="flex items-center gap-2 text-sm font-bold text-brand-dark mb-4 border-b border-slate-50 pb-2">
+                            <span class="text-brand-accent star-glow">⭐</span> 소중한 시간 기록기
+                        </h3>
+                        <div id="dday-container" class="space-y-3">
+                            <!-- Dynamic Javascript Insertion -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 2. Notice & Schedule Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Notice Section -->
+            <section id="notice" class="scroll-mt-20">
+                <div class="bg-white rounded-2xl p-6 h-full shadow-sm border border-white/50 flex flex-col relative">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-brand-sky">📢</span>
+                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">공지사항 및 소식</h2>
+                        </div>
+                        <button id="admin-notice-edit-btn" onclick="openNoticeEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="공지 수정">
+                            <i class="fa-solid fa-pen-to-square text-xs"></i>
+                        </button>
+                    </div>
+                    <ul id="notice-list" class="space-y-3 flex-grow text-xs text-gray-600">
+                        <!-- JS Dynamic Notice -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Weekly Schedule Section -->
+            <section id="schedule" class="scroll-mt-20">
+                <div class="bg-white rounded-2xl p-6 h-full shadow-sm border border-white/50 flex flex-col relative">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-brand-sky">📅</span>
+                            <h2 class="text-xs font-bold text-brand-dark uppercase tracking-wider">주간 일정표</h2>
+                        </div>
+                        <button id="admin-schedule-edit-btn" onclick="openScheduleEditModal()" class="hidden text-brand-sky hover:text-brand transition-colors p-1" title="일정 수정">
+                            <i class="fa-solid fa-pen-to-square text-xs"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="schedule-list" class="space-y-2 flex-grow text-xs">
+                        <!-- JS Dynamic Schedule -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Admin Access Modals -->
+        <div id="admin-login-modal" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-sm p-6 transform scale-95 transition-transform duration-300 border border-slate-100">
+                <h3 class="text-xs font-bold text-brand-dark mb-1"><i class="fa-solid fa-key text-brand-sky mr-1"></i> 관리인증 패스코드</h3>
+                <p class="text-[10px] text-gray-400 mb-4 font-semibold">야옴 프로필의 스케줄과 자기소개를 수정하는 PIN 코드입니다.</p>
+                <input type="password" id="admin-pin" class="w-full bg-slate-50 border border-slate-200 text-gray-900 rounded-xl focus:ring-1 focus:ring-brand p-3 mb-4 outline-none text-center tracking-widest font-bold text-lg" placeholder="••••••">
+                <div class="flex justify-end gap-2 text-xs font-bold">
+                    <button onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-gray-600 hover:bg-slate-200 transition-colors">취소</button>
+                    <button onclick="checkAdminPin()" class="px-4 py-2.5 rounded-xl bg-brand-sky text-white hover:bg-brand transition-colors">비밀번호 인증</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Detail Edit Modal -->
+        <div id="profile-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-lg overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[85vh]">
+                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
+                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-2"><i class="fa-solid fa-address-card text-brand-sky"></i> 대표 설정 변경</h3>
+                    <button onclick="closeProfileEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                
+                <div class="p-5 flex-grow overflow-y-auto space-y-4 text-xs font-bold">
+                    <!-- Intro Words and Hashtags -->
+                    <div>
+                        <h4 class="text-xs text-brand-dark mb-2"><i class="fa-solid fa-star text-brand-accent"></i> 자기소개 텍스트</h4>
+                        <textarea id="edit-profile-intro" rows="4" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-3 outline-none resize-none mb-2 font-medium"></textarea>
+                        
+                        <label class="block text-gray-400 mb-1.5 mt-2">태그 키워드 (쉼표 ','로 구분)</label>
+                        <input type="text" id="edit-profile-tags" class="w-full bg-slate-50 border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-3 outline-none font-semibold">
+                    </div>
+                    
+                    <!-- Dynamic Days / Ddays list -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs text-brand-dark"><i class="fa-regular fa-clock text-brand-sky"></i> 기념일 / 생일 구성</h4>
+                            <button type="button" onclick="addEditDdayRow()" class="text-[10px] bg-brand-light border border-brand-sky text-brand font-bold px-2.5 py-1 rounded-lg">
+                                + 추가
+                            </button>
+                        </div>
+                        <div id="edit-dday-list" class="space-y-1.5">
+                            <!-- JS Generated -->
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 text-xs font-bold">
+                    <button onclick="closeProfileEditModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-gray-600 hover:bg-slate-300 transition-colors">취소</button>
+                    <button onclick="saveProfileChanges()" class="bg-brand-sky text-white px-5 py-2 rounded-xl hover:bg-brand transition-colors">변경사항 저장</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notice Edit Modal -->
+        <div id="notice-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-md overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[80vh]">
+                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
+                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-1.5"><i class="fa-solid fa-bullhorn text-brand-sky"></i> 소식판 관리</h3>
+                    <button onclick="closeNoticeEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div class="p-4 flex-grow overflow-y-auto space-y-2" id="notice-edit-list"></div>
+                <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2 font-bold text-xs">
+                    <div class="flex gap-2">
+                        <select id="new-notice-type" class="bg-white border border-slate-200 text-gray-700 rounded-xl focus:ring-1 focus:ring-brand p-2 outline-none w-24">
+                            <option value="공지">공지 📢</option>
+                            <option value="필독">필독 📌</option>
+                            <option value="일반">일반 🐾</option>
+                        </select>
+                        <input type="text" id="new-notice-content" class="flex-grow bg-white border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-2.5 outline-none font-medium" placeholder="알림판 소식을 작성해 주세요...">
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="new-notice-link" class="flex-grow bg-white border border-slate-200 text-gray-800 rounded-xl focus:ring-1 focus:ring-brand p-2.5 outline-none font-medium" placeholder="외부 이동 링크 (선택 / https://...)">
+                        <button onclick="addNewNotice()" class="bg-brand-sky text-white px-5 py-2 rounded-xl hover:bg-brand transition-colors whitespace-nowrap">등록</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Edit Modal -->
+        <div id="schedule-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-sm overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100 flex flex-col max-h-[80vh]">
+                <div class="p-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
+                    <h3 class="text-xs font-bold text-brand-dark flex items-center gap-1.5"><i class="fa-regular fa-calendar text-brand-sky"></i> 방송 스케줄 변경</h3>
+                    <button onclick="closeScheduleEditModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div class="p-4 flex-grow overflow-y-auto space-y-2.5" id="schedule-edit-list"></div>
+                <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end text-xs font-bold">
+                    <button onclick="saveScheduleChanges()" class="bg-brand-sky text-white px-5 py-2.5 rounded-xl hover:bg-brand transition-colors">스케줄 일괄 적용</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-brand-dark text-white py-8 text-center mt-auto border-t border-white/10">
+        <p class="text-sm text-brand-light font-cute text-xl tracking-wider leading-relaxed">
+            🐾 평생 야옴이랑 평온하게 함께하자 🐾
+        </p>
+        <p class="text-[10px] text-gray-400 font-mono mt-3 tracking-tighter uppercase">© 2026 YAOM ALL RIGHTS RESERVED.</p>
+        <p class="text-xs text-brand-accent font-sans mt-2 font-bold tracking-wide">made by.연주아🍀</p>
+    </footer>
+
+    <!-- Visual Clipboard Notification Toast -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-[150] bg-brand-dark text-brand-light border border-white/20 font-bold text-xs py-3.5 px-5 rounded-xl shadow-lg transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <span id="toast-text">변경 완료! ⭐</span>
+    </div>
+
+    <!-- Core JS System with Firebase placeholder and LocalStorage capability -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Configuration (디데이, 스케줄 실시간 백업 지원)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'yaom-profile-app';
+        const firebaseConfig = {
+            apiKey: "AIzaSyD_pxh2yQKzrJGM5rEoFQyms0_s4AAJjw8",
+            authDomain: "dope-profile-db.firebaseapp.com",
+            projectId: "dope-profile-db",
+            storageBucket: "dope-profile-db.firebasestorage.app",
+            messagingSenderId: "666470131431",
+            appId: "1:666470131431:web:577cd240c4df25cfd92442"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // 야옴 전용 차분한 채도낮은 블루 디폴트 데이터 구성
+        const defaultNoticeData = [
+            { type: '필독', date: '2026.07.20', content: '야옴님의 공식 숲 방송 일정 및 데뷔 기념일 계산기가 정상 연동 완료되었습니다! ⭐', typeColor: 'red', link: '' },
+            { type: '공지', date: '2026.07.18', content: '야옴 유튜브에서 편안하고 조용한 목소리의 보컬 커버곡들을 들어보세요! 💙', typeColor: 'blue', link: 'https://www.youtube.com/@yaom_0728' }
+        ];
+
+        const defaultScheduleData = [
+            { day: '월', content: '힐링 수다 & 잔잔한 가창 라디오 💫', isRest: false },
+            { day: '화', content: '꽁냥이들과 함께 수다방 오픈 🎤', isRest: false },
+            { day: '수', content: '야옴 정기 휴방 (충전소) 💤', isRest: true },
+            { day: '목', content: '소통 종합 어드벤처 게임 진행 🎮', isRest: false },
+            { day: '금', content: '야옴의 시그니처 힐링 올나잇 뮤직 ✨', isRest: false },
+            { day: '토', content: '주말 스페셜 오디오 토크 쇼', isRest: false },
+            { day: '일', content: '팬카페 및 시청자 피드백 정산 타임', isRest: false }
+        ];
+        
+        const defaultProfileData = {
+            introText: "반가워요! 차분하고 맑은 오디오로 노래하는 버추얼 싱어 야옴입니다! 🐾\n감성 가득한 무대와 활기차고 따뜻한 소통으로 꽁냥이 여러분을 찾아갑니다 ✨\n매주 업로드되는 주간 스케줄을 확인해 주시고 꼭 함께해 주세요! 💙",
+            tags: ["버추얼싱어", "ENFP방장", "꽁냥이모여라", "슬레이트블루"],
+            ddays: [
+                { title: "🎂 야옴 탄생일", type: "birthday", date: "07-28" },
+                { title: "💖 기적 같은 데뷔일", type: "anniversary", date: "2024-02-10" }
+            ]
+        };
+        
+        let globalNoticeData = [];
+        let globalScheduleData = [];
+        let globalProfileData = {};
+        
+        let isAdminMode = false;
+
+        // Local Storage Utilities
+        function safeGetStorage(key, defaultValue) {
+            try { 
+                const item = window.localStorage.getItem(key); 
+                return item ? JSON.parse(item) : defaultValue; 
+            } catch (e) { 
+                return defaultValue; 
+            }
+        }
+        function safeSetStorage(key, value) {
+            try { 
+                window.localStorage.setItem(key, JSON.stringify(value)); 
+            } catch (e) {}
+        }
+
+        const getOndanaDocRef = () => doc(db, 'artifacts', appId, 'public', 'yaom-profile-content');
+
+        async function fetchSiteData() {
+            try {
+                await signInAnonymously(auth);
+                const docRef = getOndanaDocRef();
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    globalNoticeData = data.notice || defaultNoticeData;
+                    globalScheduleData = data.schedule || defaultScheduleData;
+                    globalProfileData = data.profile || defaultProfileData;
+
+                    safeSetStorage('yaomNoticeData', globalNoticeData);
+                    safeSetStorage('yaomScheduleData', globalScheduleData);
+                    safeSetStorage('yaomProfileData', globalProfileData);
+                } else {
+                    const initialPayload = {
+                        notice: defaultNoticeData,
+                        schedule: defaultScheduleData,
+                        profile: defaultProfileData
+                    };
+                    await setDoc(docRef, initialPayload);
+                    globalNoticeData = defaultNoticeData;
+                    globalScheduleData = defaultScheduleData;
+                    globalProfileData = defaultProfileData;
+                }
+            } catch (error) {
+                console.warn("DB offline. Using local storage:", error.message);
+                fallbackToLocal();
+            }
+        }
+
+        function fallbackToLocal() {
+            globalNoticeData = safeGetStorage('yaomNoticeData', defaultNoticeData);
+            globalScheduleData = safeGetStorage('yaomScheduleData', defaultScheduleData);
+            globalProfileData = safeGetStorage('yaomProfileData', defaultProfileData);
+        }
+
+        async function updateFirestore(key, data) {
+            safeSetStorage(`yaom${key.charAt(0).toUpperCase() + key.slice(1)}Data`, data);
+            
+            if (auth.currentUser) {
+                try { 
+                    const docRef = getOndanaDocRef();
+                    await updateDoc(docRef, { [key]: data }); 
+                } catch (error) { 
+                    console.warn("Sync deferred:", error.message);
+                }
+            }
+        }
+
+        // 배경을 수놓는 글리터 이모지들을 훨씬 더 잘 보이고 매끄럽게 흐르도록 설정 상향
+        function generateBgGlitter() {
+            const container = document.getElementById('sky-bg');
+            if (!container) return;
+            const items = ['✨', '🐾', '☁️', '💙'];
+            
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.className = 'sky-particle text-sm select-none';
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.top = '100vh';
+                element.style.fontSize = Math.random() * (22 - 13) + 13 + 'px'; // 크기 더 뚜렷하게 업그레이드
+                element.style.animationDuration = Math.random() * (12 - 6) + 6 + 's';
+                element.style.opacity = Math.random() * 0.6 + 0.35; // 선명한 존재감 부여
+                element.innerText = items[Math.floor(Math.random() * items.length)];
+                
+                container.appendChild(element);
+                setTimeout(() => { element.remove(); }, 12000);
+            }, 2300);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            generateBgGlitter();
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.toggle('hidden');
+                });
+            }
+
+            await fetchSiteData();
+            
+            renderProfile();
+            renderNotice();
+            renderSchedule();
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+            
+            toastText.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function calculateDDayString(type, dateStr) {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            if (type === 'birthday') {
+                const parts = dateStr.split('-');
+                if (parts.length < 2) return "날짜 에러";
+                const month = parseInt(parts[0], 10) - 1;
+                const day = parseInt(parts[1], 10);
+                
+                let targetYear = today.getFullYear();
+                let targetDate = new Date(targetYear, month, day);
+                if (targetDate < today) {
+                    targetDate.setFullYear(targetYear + 1);
+                }
+                
+                const diffTime = targetDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if (diffDays === 0 || (today.getMonth() === month && today.getDate() === day)) {
+                    return '<span class="text-brand-accent font-black animate-bounce block text-xs">야옴탄신일 축하해! 🎂💙</span>';
+                }
+                return `<span class="text-brand-sky font-bold text-sm">D-${diffDays}</span>`;
+            } else if (type === 'anniversary') {
+                const parts = dateStr.split('-').filter(p => p !== '');
+                if (parts.length < 3) return "날짜 에러";
+                const targetDate = new Date(parts[0], parseInt(parts[1], 10) - 1, parts[2]);
+                
+                const diffTime = today - targetDate;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                if (diffDays <= 0) return `<span class="text-gray-400 text-xs">데뷔 준비중</span>`;
+                return `<span class="text-brand-dark font-black text-sm">${diffDays}일째</span>`;
+            } else {
+                const parts = dateStr.split('-').filter(p => p !== '');
+                if (parts.length < 3) return "날짜 에러";
+                const targetDate = new Date(parts[0], parseInt(parts[1], 10) - 1, parts[2]);
+                targetDate.setHours(0,0,0,0);
+                
+                const diffTime = targetDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) {
+                    return '<span class="text-brand-accent font-bold text-xs">오늘 D-DAY! ⭐</span>';
+                } else if (diffDays > 0) {
+                    return `<span class="text-brand-sky font-bold text-sm">D-${diffDays}</span>`;
+                } else {
+                    return `<span class="text-gray-400 text-xs">D+${Math.abs(diffDays)}</span>`;
+                }
+            }
+        }
+
+        function renderProfile() {
+            const introEl = document.getElementById('profile-intro-text');
+            if (introEl) introEl.textContent = globalProfileData.introText;
+            
+            const tagsContainer = document.getElementById('profile-tags-container');
+            if (tagsContainer) {
+                tagsContainer.innerHTML = (globalProfileData.tags || []).map(tag => `<span class="px-2.5 py-0.5 bg-brand-light text-brand-sky text-xs font-semibold rounded-md">#${tag.trim()}</span>`).join('');
+            }
+            
+            const ddayContainer = document.getElementById('dday-container');
+            if (ddayContainer) {
+                ddayContainer.innerHTML = '';
+                const ddays = globalProfileData.ddays || defaultProfileData.ddays || [];
+                if (ddays.length === 0) {
+                    ddayContainer.innerHTML = `<div class="text-center text-gray-400 text-xs py-4">등록된 기념일이 없습니다.</div>`;
+                } else {
+                    ddays.forEach(dday => {
+                        const ddayResult = calculateDDayString(dday.type, dday.date);
+                        ddayContainer.innerHTML += `
+                            <div class="flex items-center justify-between p-2.5 bg-slate-50/60 rounded-xl border border-slate-100">
+                                <div class="flex flex-col">
+                                    <span class="text-xs font-bold text-brand-dark">${dday.title}</span>
+                                    <span class="text-[9px] text-gray-400 mt-0.5">${dday.date}</span>
+                                </div>
+                                <div class="text-right">${ddayResult}</div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        function renderNotice() {
+            const list = document.getElementById('notice-list');
+            if (!list) return;
+            list.innerHTML = '';
+            if (globalNoticeData.length === 0) { list.innerHTML = '<li class="text-center text-gray-400 py-6">새로 등록된 소식이 없습니다.</li>'; return; }
+
+            globalNoticeData.forEach(notice => {
+                let badgeClass = 'bg-slate-100 text-gray-500';
+                let itemClass = 'p-3 bg-slate-50/50 rounded-xl hover:bg-brand-light/30 border border-transparent hover:border-slate-100 transition-all';
+                
+                if (notice.type === '필독') {
+                    badgeClass = 'bg-slate-200 text-brand-dark';
+                    itemClass = 'p-3 bg-slate-100/50 rounded-xl border border-slate-200/60 hover:bg-slate-100 transition-all';
+                } else if (notice.type === '공지') {
+                    badgeClass = 'bg-brand-light text-brand-sky';
+                }
+
+                let linkHtml = '';
+                if (notice.link && notice.link.trim() !== '') {
+                    linkHtml = `
+                        <div class="mt-2">
+                            <a href="${notice.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-brand-sky hover:underline font-semibold bg-brand-light/40 px-2 py-0.5 rounded">
+                                바로 이동 <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                list.innerHTML += `
+                    <li class="${itemClass}">
+                        <div class="flex justify-between items-center mb-1.5 font-sans">
+                            <span class="${badgeClass} text-[9px] px-1.5 py-0.5 rounded font-bold">${notice.type}</span>
+                            <span class="text-[9px] text-gray-400">${notice.date}</span>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed font-medium">${notice.content}</p>
+                        ${linkHtml}
+                    </li>
+                `;
+            });
+        }
+
+        function renderSchedule() {
+            const list = document.getElementById('schedule-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            globalScheduleData.forEach(schedule => {
+                const isRest = schedule.isRest;
+                const dayBadgeClass = isRest
+                    ? 'text-white bg-brand-sky border border-brand-sky'
+                    : 'text-gray-400 bg-slate-50 border border-slate-100';
+
+                const textClass = isRest
+                    ? 'text-brand-sky font-bold animate-pulse'
+                    : 'text-gray-600 font-medium';
+
+                const bgClass = isRest
+                    ? 'bg-brand-light/40 border border-brand-sky/20'
+                    : 'bg-white hover:bg-slate-50/40 border border-transparent';
+
+                list.innerHTML += `
+                    <div class="flex items-center justify-between p-2 rounded-xl ${bgClass} transition-all">
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 flex items-center justify-center text-[10px] rounded-lg ${dayBadgeClass}">${schedule.day}</div>
+                            <div class="text-xs ${textClass}">${schedule.content}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openAdminLoginModal() {
+            if (isAdminMode) {
+                isAdminMode = false;
+                document.getElementById('admin-notice-edit-btn').classList.add('hidden'); 
+                document.getElementById('admin-schedule-edit-btn').classList.add('hidden'); 
+                document.getElementById('admin-profile-edit-btn').classList.add('hidden');
+                
+                showToast("관리자 모드가 해제되었습니다.");
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            requestAnimationFrame(() => { 
+                modal.classList.remove('opacity-0', 'pointer-events-none'); 
+                modal.querySelector('div').classList.remove('scale-95'); 
+                modal.querySelector('div').classList.add('scale-100'); 
+            });
+            document.getElementById('admin-pin').value = ''; 
+            document.getElementById('admin-pin').focus();
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none'); 
+            modal.querySelector('div').classList.remove('scale-100'); 
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        function checkAdminPin() {
+            const pin = document.getElementById('admin-pin').value;
+            // 비밀번호 201720으로 완벽 변경
+            if (pin === '201720') { 
+                isAdminMode = true; 
+                closeAdminLoginModal();
+                
+                document.getElementById('admin-notice-edit-btn').classList.remove('hidden'); 
+                document.getElementById('admin-schedule-edit-btn').classList.remove('hidden'); 
+                document.getElementById('admin-profile-edit-btn').classList.remove('hidden');
+                
+                showToast("야옴님 관리 인증이 활성화되었습니다! 🐾");
+            } else {
+                const input = document.getElementById('admin-pin');
+                input.classList.add('border-red-500'); 
+                input.value = ''; 
+                input.placeholder = '잘못된 비번 !';
+                setTimeout(() => { 
+                    input.classList.remove('border-red-500'); 
+                    input.placeholder = '••••••'; 
+                }, 1800);
+            }
+        }
+
+        function openNoticeEditModal() {
+            const modal = document.getElementById('notice-edit-modal'); 
+            renderNoticeEditList();
+            requestAnimationFrame(() => { 
+                modal.classList.remove('opacity-0', 'pointer-events-none'); 
+                modal.querySelector('div').classList.remove('scale-95'); 
+                modal.querySelector('div').classList.add('scale-100'); 
+            });
+            document.getElementById('new-notice-content').onkeypress = function(e) { if (e.key === 'Enter') addNewNotice(); };
+        }
+        
+        function closeNoticeEditModal() { 
+            const modal = document.getElementById('notice-edit-modal'); 
+            modal.classList.add('opacity-0', 'pointer-events-none'); 
+            modal.querySelector('div').classList.remove('scale-100'); 
+            modal.querySelector('div').classList.add('scale-95'); 
+        }
+
+        function renderNoticeEditList() {
+            const list = document.getElementById('notice-edit-list'); 
+            list.innerHTML = '';
+            if (globalNoticeData.length === 0) { list.innerHTML = '<div class="text-center text-gray-400 py-4">알림이 비어있습니다.</div>'; return; }
+            
+            globalNoticeData.forEach((notice, index) => {
+                let linkBadge = '';
+                if (notice.link && notice.link.trim() !== '') {
+                    linkBadge = `<span class="text-[9px] bg-brand-light text-brand-sky border border-brand-sky px-1.5 py-0.5 rounded truncate max-w-[120px]"><i class="fa-solid fa-link mr-1"></i>외부연결</span>`;
+                }
+                list.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl flex justify-between items-start gap-3">
+                        <div class="flex-grow min-w-0 text-left font-semibold text-[11px]">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="text-[8px] bg-brand-sky text-white px-1.5 py-0.5 rounded font-bold">${notice.type}</span>
+                                <span class="text-[9px] text-gray-400">${notice.date}</span>
+                                ${linkBadge}
+                            </div>
+                            <p class="text-[11px] text-gray-600 break-all leading-normal">${notice.content}</p>
+                        </div>
+                        <button onclick="deleteNotice(${index})" class="text-gray-400 hover:text-red-500 p-1 flex-shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        function addNewNotice() {
+            const type = document.getElementById('new-notice-type').value; 
+            const contentInput = document.getElementById('new-notice-content'); 
+            const linkInput = document.getElementById('new-notice-link');
+            const content = contentInput.value.trim();
+            let link = linkInput.value.trim();
+            
+            if (!content) return; 
+            if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+            
+            const today = new Date(); 
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+            
+            globalNoticeData.unshift({ type, date: dateStr, content, link });
+            updateFirestore('notice', globalNoticeData); 
+            contentInput.value = ''; 
+            linkInput.value = '';
+            renderNoticeEditList(); 
+            renderNotice();
+        }
+
+        function deleteNotice(index) { 
+            globalNoticeData.splice(index, 1); 
+            updateFirestore('notice', globalNoticeData); 
+            renderNoticeEditList(); 
+            renderNotice(); 
+        }
+
+        function openScheduleEditModal() {
+            const modal = document.getElementById('schedule-edit-modal'); 
+            renderScheduleEditList();
+            requestAnimationFrame(() => { 
+                modal.classList.remove('opacity-0', 'pointer-events-none'); 
+                modal.querySelector('div').classList.remove('scale-95'); 
+                modal.querySelector('div').classList.add('scale-100'); 
+            });
+        }
+        
+        function closeScheduleEditModal() { 
+            const modal = document.getElementById('schedule-edit-modal'); 
+            modal.classList.add('opacity-0', 'pointer-events-none'); 
+            modal.querySelector('div').classList.remove('scale-100'); 
+            modal.querySelector('div').classList.add('scale-95'); 
+        }
+        
+        function renderScheduleEditList() {
+            const list = document.getElementById('schedule-edit-list'); 
+            list.innerHTML = '';
+            globalScheduleData.forEach((schedule, index) => {
+                list.innerHTML += `
+                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-100 p-2 rounded-xl font-semibold">
+                        <div class="w-6 text-center text-xs text-brand-sky font-bold">${schedule.day}</div>
+                        <input type="text" id="schedule-input-${index}" value="${schedule.content}" class="flex-grow bg-white border border-slate-200 text-gray-850 text-xs rounded-lg p-1.5 outline-none font-medium">
+                        <label class="flex items-center gap-1 text-[10px] text-gray-400 cursor-pointer flex-shrink-0 font-bold">
+                            <input type="checkbox" id="schedule-rest-${index}" ${schedule.isRest ? 'checked' : ''} class="w-4 h-4 text-brand rounded focus:ring-brand">휴방
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
+        function saveScheduleChanges() {
+            globalScheduleData.forEach((schedule, index) => {
+                const content = document.getElementById(`schedule-input-${index}`).value; 
+                const isRest = document.getElementById(`schedule-rest-${index}`).checked;
+                schedule.content = content; 
+                schedule.isRest = isRest;
+            });
+            updateFirestore('schedule', globalScheduleData); 
+            renderSchedule(); 
+            closeScheduleEditModal();
+            showToast("방송 일정이 업데이트 되었습니다. 📅");
+        }
+
+        function openProfileEditModal() {
+            const modal = document.getElementById('profile-edit-modal');
+            
+            document.getElementById('edit-profile-intro').value = globalProfileData.introText || ''; 
+            document.getElementById('edit-profile-tags').value = (globalProfileData.tags || []).join(', ');
+
+            if (!globalProfileData.ddays || globalProfileData.ddays.length === 0) {
+                globalProfileData.ddays = JSON.parse(JSON.stringify(defaultProfileData.ddays));
+            }
+
+            renderEditDdays();
+
+            requestAnimationFrame(() => { 
+                modal.classList.remove('opacity-0', 'pointer-events-none'); 
+                modal.querySelector('div').classList.remove('scale-95'); 
+                modal.querySelector('div').classList.add('scale-100'); 
+            });
+        }
+
+        function closeProfileEditModal() { 
+            const modal = document.getElementById('profile-edit-modal'); 
+            modal.classList.add('opacity-0', 'pointer-events-none'); 
+            modal.querySelector('div').classList.remove('scale-100'); 
+            modal.querySelector('div').classList.add('scale-95'); 
+        }
+
+        function renderEditDdays() {
+            const list = document.getElementById('edit-dday-list');
+            if (!list) return;
+            list.innerHTML = '';
+            
+            const ddays = globalProfileData.ddays || defaultProfileData.ddays || [];
+            ddays.forEach((dday, index) => {
+                list.innerHTML += `
+                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 font-semibold text-xs">
+                        <input type="text" id="edit-dday-title-${index}" value="${dday.title}" class="w-1/3 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="타이틀">
+                        <select id="edit-dday-type-${index}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-bold">
+                            <option value="birthday" ${dday.type === 'birthday' ? 'selected' : ''}>생일</option>
+                            <option value="anniversary" ${dday.type === 'anniversary' ? 'selected' : ''}>기념일</option>
+                            <option value="dday" ${dday.type === 'dday' ? 'selected' : ''}>디데이</option>
+                        </select>
+                        <input type="text" id="edit-dday-date-${index}" value="${dday.date}" class="w-1/4 bg-white border border-slate-200 rounded-lg p-1.5 outline-none font-medium" placeholder="예: 2024-02-10">
+                        <button type="button" onclick="deleteEditDdayRow(${index})" class="text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        function addEditDdayRow() {
+            if (!globalProfileData.ddays) globalProfileData.ddays = [];
+            globalProfileData.ddays.push({ title: "새 기념일", type: "dday", date: "2026-07-28" });
+            renderEditDdays();
+        }
+
+        function deleteEditDdayRow(index) {
+            if (!globalProfileData.ddays) return;
+            globalProfileData.ddays.splice(index, 1);
+            renderEditDdays();
+        }
+
+        function saveProfileChanges() {
+            const parse = (str) => str.split(',').map(item => item.trim()).filter(item => item !== '');
+            
+            globalProfileData.introText = document.getElementById('edit-profile-intro').value; 
+            globalProfileData.tags = parse(document.getElementById('edit-profile-tags').value);
+
+            const ddaysCount = (globalProfileData.ddays || []).length;
+            const savedDdays = [];
+            for (let i = 0; i < ddaysCount; i++) {
+                const titleEl = document.getElementById(`edit-dday-title-${i}`);
+                if (!titleEl) continue;
+                
+                const title = titleEl.value.trim();
+                const type = document.getElementById(`edit-dday-type-${i}`).value;
+                const date = document.getElementById(`edit-dday-date-${i}`).value.trim();
+                
+                if (title !== '' && date !== '') {
+                    savedDdays.push({ title, type, date });
+                }
+            }
+            globalProfileData.ddays = savedDdays;
+
+            updateFirestore('profile', globalProfileData); 
+            renderProfile(); 
+            closeProfileEditModal();
+            showToast("야옴 프로필 데이터가 수정되었습니다. 💙");
+        }
+
+        window.openProfileEditModal = openProfileEditModal;
+        window.closeProfileEditModal = closeProfileEditModal;
+        window.saveProfileChanges = saveProfileChanges;
+        window.openAdminLoginModal = openAdminLoginModal;
+        window.closeAdminLoginModal = closeAdminLoginModal;
+        window.checkAdminPin = checkAdminPin;
+        window.openNoticeEditModal = openNoticeEditModal;
+        window.closeNoticeEditModal = closeNoticeEditModal;
+        window.addNewNotice = addNewNotice;
+        window.deleteNotice = deleteNotice;
+        window.openScheduleEditModal = openScheduleEditModal;
+        window.closeScheduleEditModal = closeScheduleEditModal;
+        window.saveScheduleChanges = saveScheduleChanges;
+        window.addEditDdayRow = addEditDdayRow;
+        window.deleteEditDdayRow = deleteEditDdayRow;
+    </script>
+</body>
+</html>
