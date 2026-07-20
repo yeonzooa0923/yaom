@@ -153,7 +153,7 @@
             <div class="bg-brand-light rounded-3xl overflow-hidden transition-all duration-300 neon-border">
                 <!-- Cover Banner with Deep Dark Neon Blue Gradation -->
                 <div class="h-32 sm:h-44 w-full relative overflow-hidden bg-gradient-to-r from-[#03060f] to-[#111e3b]">
-                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-80 hidden" alt="배너 이미지" onerror="this.classList.add('hidden')">
+                    <img id="profile-banner-img" src="" class="w-full h-full object-cover absolute inset-0 opacity-85 hidden" alt="배너 이미지" onerror="this.classList.add('hidden')">
                     <!-- Dark glassmorphism filter on cover -->
                     <div class="absolute inset-0 bg-black/40 backdrop-blur-[1px]"></div>
                     <div class="absolute top-4 right-4 text-brand-sky/40 text-xs font-logo tracking-widest select-none">VIRTUAL SINGER</div>
@@ -192,29 +192,24 @@
                             </div>
                         </div>
 
-                        <!-- Social Integration Links (Small Rounded Square Design) -->
+                        <!-- Social Integration Links -->
                         <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-2 border-t border-brand-sky/10">
-                            <!-- SOOP Link -->
                             <a id="link-soop" href="https://www.sooplive.com/station/yaom0728" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#1aa7ec] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(26,167,236,0.6)] transition-all shadow-sm" title="숲 방송국">
                                 <i class="fa-solid fa-tv text-sm"></i>
                             </a>
-                            <!-- YouTube Link -->
                             <a id="link-youtube" href="https://www.youtube.com/@yaom_0728" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#ff0000] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(255,0,0,0.6)] transition-all shadow-sm" title="유튜브">
                                 <i class="fa-brands fa-youtube text-base"></i>
                             </a>
-                            <!-- Meloming Link (음표 아이콘) -->
                             <a id="link-meloming" href="https://meloming.com/channel/yaom" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#6366f1] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(99,102,241,0.6)] transition-all shadow-sm" title="멜로밍">
                                 <i class="fa-solid fa-music text-sm"></i>
                             </a>
-                            <!-- Fancim Link -->
                             <a id="link-fancim" href="https://fancim.me/celeb/profile.aspx?cu_id=yaom" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#ff4a79] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(255,74,121,0.6)] transition-all shadow-sm" title="팬심">
                                 <i class="fa-solid fa-gift text-sm"></i>
                             </a>
-                            <!-- Naver Cafe Link -->
                             <a id="link-cafe" href="https://cafe.naver.com/vbbd" target="_blank" 
                                class="w-10 h-10 rounded-xl bg-[#03cf5d] text-white flex items-center justify-center hover:scale-105 hover:shadow-[0_0_8px_rgba(3,207,93,0.6)] transition-all shadow-sm" title="공식 팬카페 ☕">
                                 <i class="fa-solid fa-mug-hot text-xs"></i>
@@ -225,7 +220,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
                 <!-- Introduction Card -->
                 <div class="bg-brand-light rounded-3xl p-6 flex flex-col justify-between neon-border">
                     <div>
@@ -233,7 +227,6 @@
                             <h3 class="flex items-center gap-2 text-sm font-bold text-white">
                                 <span class="text-brand-sky">💙</span> 자기소개
                             </h3>
-                            <!-- Admin editing trigger for profile -->
                             <button id="admin-profile-edit-btn" onclick="openProfileEditModal()" class="hidden text-brand-sky hover:text-white transition-colors p-1" title="자기소개 관리">
                                 <i class="fa-solid fa-pen-to-square text-xs"></i>
                             </button>
@@ -258,9 +251,7 @@
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </section>
 
         <!-- 2. Notice & Schedule Row -->
@@ -316,7 +307,7 @@
             </div>
         </div>
 
-        <!-- Profile Detail Edit Modal -->
+        <!-- Profile Detail Edit Modal (With Drag and Drop Image Uploader) -->
         <div id="profile-edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
             <div class="bg-brand-light rounded-2xl shadow-2xl w-11/12 max-w-lg overflow-hidden transform scale-95 transition-transform duration-300 border-2 border-brand-sky flex flex-col max-h-[85vh]">
                 <div class="p-4 flex items-center justify-between border-b border-brand-sky/20 bg-[#05070c]">
@@ -336,12 +327,33 @@
 
                     <hr class="border-brand-sky/10">
 
-                    <!-- Banner & Social Links Setup -->
+                    <!-- Banner File Upload Interface -->
                     <div>
                         <h4 class="text-xs text-white mb-2"><i class="fa-regular fa-image text-brand-sky mr-1"></i> 대표 아트 배너</h4>
-                        <label class="block text-slate-400 mb-1.5">상단 커버 이미지 URL (비워두면 기본 그라데이션)</label>
-                        <input type="text" id="edit-profile-banner" class="w-full bg-[#05070c] border border-brand-sky/30 text-slate-200 rounded-xl focus:ring-1 focus:ring-brand-sky p-3 outline-none font-semibold mb-3" placeholder="https://...">
+                        <label class="block text-slate-400 mb-2">상단 커버 이미지 업로드 (최적 비율: 16:9 또는 21:9 권장)</label>
+                        
+                        <div class="flex flex-col gap-2 mb-3">
+                            <!-- Drag and Drop Zone -->
+                            <div id="banner-dropzone" class="border-2 border-dashed border-brand-sky/35 hover:border-brand-sky rounded-xl p-5 flex flex-col items-center justify-center bg-[#05070c] hover:bg-[#0b132b]/50 cursor-pointer transition-all">
+                                <i class="fa-solid fa-cloud-arrow-up text-brand-sky text-2xl mb-2"></i>
+                                <span class="text-xs text-slate-300 font-semibold" id="upload-status-text">클릭하거나 이미지를 여기로 끌어다 놓으세요</span>
+                                <span class="text-[10px] text-slate-500 mt-1">PNG, JPG, WEBP (자동 압축 최적화 지원)</span>
+                                <input type="file" id="edit-profile-banner-file" accept="image/*" class="hidden">
+                            </div>
+                            
+                            <!-- Upload Preview Container with Clear Action -->
+                            <div id="banner-preview-container" class="hidden relative rounded-xl overflow-hidden h-28 border border-brand-sky/30">
+                                <img id="banner-upload-preview" src="" class="w-full h-full object-cover" alt="미리보기">
+                                <div class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center gap-2 p-2">
+                                    <span class="text-[11px] text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> 새 배너가 선택되었습니다</span>
+                                    <button type="button" onclick="removeUploadedBanner()" class="bg-red-500/80 hover:bg-red-600 text-white text-[10px] px-3 py-1.5 rounded-lg font-bold transition-all shadow-md">
+                                        <i class="fa-solid fa-trash-can mr-1"></i> 이미지 취소 (기본 배경으로)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
+                        <!-- Social Media Setup -->
                         <h4 class="text-xs text-white mb-2 mt-4"><i class="fa-solid fa-share-nodes text-brand-sky mr-1"></i> 소셜 미디어 링크 연동</h4>
                         <div class="space-y-2">
                             <div>
@@ -535,6 +547,9 @@
         let db = null;
         let auth = null;
         let docFuncs = {};
+        
+        // 업로드될 배너를 일시적으로 보관할 base64 변수
+        let tempBannerDataUrl = "";
 
         async function fetchSiteData() {
             try {
@@ -643,6 +658,67 @@
             }
         }
 
+        // 이미지 최적화 및 Base64 변환 처리 함수
+        function handleBannerFile(file) {
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("올바른 이미지 파일만 업로드 가능합니다.");
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // 가로 1200px 한계로 자동 다운스케일링 및 압축 (Firestore 업로드 용량 준수)
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    const max_size = 1200;
+                    
+                    if (width > max_size) {
+                        height *= max_size / width;
+                        width = max_size;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    // JPEG 포맷, 품질 0.75로 최적 퀄리티/용량 비 압축
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    
+                    tempBannerDataUrl = compressedDataUrl;
+                    
+                    // 미리보기 UI 업데이트
+                    const previewContainer = document.getElementById('banner-preview-container');
+                    const uploadPreview = document.getElementById('banner-upload-preview');
+                    const dropzone = document.getElementById('banner-dropzone');
+                    
+                    if (previewContainer && uploadPreview && dropzone) {
+                        uploadPreview.src = compressedDataUrl;
+                        previewContainer.classList.remove('hidden');
+                        dropzone.classList.add('hidden');
+                    }
+                    showToast("이미지 등록 완료! (저장 시 반영됩니다)");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUploadedBanner() {
+            tempBannerDataUrl = "";
+            const previewContainer = document.getElementById('banner-preview-container');
+            const dropzone = document.getElementById('banner-dropzone');
+            if (previewContainer && dropzone) {
+                previewContainer.classList.add('hidden');
+                dropzone.classList.remove('hidden');
+            }
+            showToast("배너 이미지가 초기화되었습니다.");
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             generateBgGlitter();
 
@@ -653,10 +729,39 @@
                 });
             }
 
+            // 드래그 앤 드롭 존 리스너 구성
+            const dropzone = document.getElementById('banner-dropzone');
+            const fileInput = document.getElementById('edit-profile-banner-file');
+            
+            if (dropzone && fileInput) {
+                dropzone.addEventListener('click', () => fileInput.click());
+                
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    handleBannerFile(file);
+                });
+                
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('border-brand-sky', 'bg-[#0b132b]/80');
+                });
+                
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('border-brand-sky', 'bg-[#0b132b]/80');
+                });
+                
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('border-brand-sky', 'bg-[#0b132b]/80');
+                    const file = e.dataTransfer.files[0];
+                    handleBannerFile(file);
+                });
+            }
+
             // 디펜시브 상시 자가치유 보장
             healData();
 
-            // 첫 로딩 시 로컬 데이터를 이용하여 예외 없이 무조건 선 그리기 실행
+            // 첫 로딩 시 로컬 데이터를 이용하여 선 그리기 실행
             safeRender(renderProfile, 'profile');
             safeRender(renderNotice, 'notice');
             safeRender(renderSchedule, 'schedule');
@@ -909,7 +1014,6 @@
 
         function checkAdminPin() {
             const pin = document.getElementById('admin-pin').value;
-            // 지정된 인증 PIN인 "201720"으로 확인
             if (pin === '201720') { 
                 isAdminMode = true; 
                 closeAdminLoginModal();
@@ -1055,7 +1159,25 @@
             document.getElementById('edit-profile-intro').value = globalProfileData.introText || ''; 
             document.getElementById('edit-profile-tags').value = (globalProfileData.tags || []).join(', ');
 
-            document.getElementById('edit-profile-banner').value = globalProfileData.bannerUrl || '';
+            // 기존 저장된 배너를 템플릿 변수에 저장하고 미리보기 설정
+            tempBannerDataUrl = globalProfileData.bannerUrl || '';
+            const previewContainer = document.getElementById('banner-preview-container');
+            const uploadPreview = document.getElementById('banner-upload-preview');
+            const dropzone = document.getElementById('banner-dropzone');
+            
+            if (tempBannerDataUrl && tempBannerDataUrl.trim() !== '') {
+                if (uploadPreview && previewContainer && dropzone) {
+                    uploadPreview.src = tempBannerDataUrl;
+                    previewContainer.classList.remove('hidden');
+                    dropzone.classList.add('hidden');
+                }
+            } else {
+                if (previewContainer && dropzone) {
+                    previewContainer.classList.add('hidden');
+                    dropzone.classList.remove('hidden');
+                }
+            }
+
             const socials = globalProfileData.socials || defaultProfileData.socials || {};
             document.getElementById('edit-profile-soop').value = socials.soop || '';
             document.getElementById('edit-profile-youtube').value = socials.youtube || '';
@@ -1123,7 +1245,9 @@
             globalProfileData.introText = document.getElementById('edit-profile-intro').value; 
             globalProfileData.tags = parse(document.getElementById('edit-profile-tags').value);
 
-            globalProfileData.bannerUrl = document.getElementById('edit-profile-banner').value.trim();
+            // 임시 저장된 이미지 배너 Base64를 메인 데이터에 바인딩
+            globalProfileData.bannerUrl = tempBannerDataUrl;
+
             if (!globalProfileData.socials) globalProfileData.socials = {};
             globalProfileData.socials.soop = document.getElementById('edit-profile-soop').value.trim();
             globalProfileData.socials.youtube = document.getElementById('edit-profile-youtube').value.trim();
@@ -1172,6 +1296,7 @@
         window.saveScheduleChanges = saveScheduleChanges;
         window.addEditDdayRow = addEditDdayRow;
         window.deleteEditDdayRow = deleteEditDdayRow;
+        window.removeUploadedBanner = removeUploadedBanner;
     </script>
 </body>
 </html>
